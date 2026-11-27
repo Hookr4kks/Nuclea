@@ -1,0 +1,235 @@
+/* ============================================================
+   common/ui.css — NucleaAI
+   Camada compartilhada de interação: tokens de gráfico, tooltip, foco,
+   estados (vazio/carregando) e prefers-reduced-motion.
+   Carregado depois dos CSS das páginas. Os tokens de tema (cores,
+   movimento, superfícies) vivem em common/styles.css.
+   ============================================================ */
+
+body {
+  /* gráficos */
+  --ch-line: var(--ac2);
+  --ch-fill-op: .22;
+  --ch-grid: rgba(255,255,255,.06);
+  --ch-axis: var(--tx2);
+  --ch-dot-bg: var(--bg2);
+  --ch-hl: var(--ac2);
+  /* tooltip */
+  --tip-bg: #0f0f0f;
+  --tip-tx: #ffffff;
+  --tip-bd: rgba(255,255,255,.10);
+}
+body.light {
+  --ch-line: #3b3730;
+  --ch-fill-op: .12;
+  --ch-grid: rgba(0,0,0,.07);
+  --ch-dot-bg: #ffffff;
+  --ch-hl: #b8960a;
+  --tip-bg: #1a1917;
+  --tip-bd: rgba(0,0,0,.20);
+}
+
+/* Linhas de profundidade: curvas largas e quase invisiveis no fundo da pagina e nos cartoes
+   grandes (como no card "Nova sessao de estudo"). So decoracao, sem interacao. */
+body {
+  --lines-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23ffffff' stop-opacity='0.09'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23ffffff' stop-opacity='0.05'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M 760 -40 C 980 60, 1100 300, 1660 420' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M -60 700 C 240 640, 420 860, 820 780 S 1300 560, 1660 640' stroke='url(%23b)' stroke-width='1.5'/%3E%3Cpath d='M -40 160 C 200 220, 380 80, 560 -40' stroke='url(%23b)' stroke-width='1.5'/%3E%3Cpath d='M 1100 960 C 1200 800, 1400 760, 1660 800' stroke='url(%23a)' stroke-width='1.5'/%3E%3C/svg%3E");
+  --lines-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 550 620' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23ffffff' stop-opacity='0.0805'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23ffffff' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23ffffff' stop-opacity='0.046'/%3E%3Cstop offset='1' stop-color='%23ffffff' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M 410 -10 C 480 20, 530 50, 560 120' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M 200 630 C 290 590, 340 520, 560 430' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M -10 470 C 120 430, 260 520, 560 380' stroke='url(%23b)' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+body.light {
+  --lines-page: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 900' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23000000' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23000000' stop-opacity='0.08'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23000000' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23000000' stop-opacity='0.045'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M 760 -40 C 980 60, 1100 300, 1660 420' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M -60 700 C 240 640, 420 860, 820 780 S 1300 560, 1660 640' stroke='url(%23b)' stroke-width='1.5'/%3E%3Cpath d='M -40 160 C 200 220, 380 80, 560 -40' stroke='url(%23b)' stroke-width='1.5'/%3E%3Cpath d='M 1100 960 C 1200 800, 1400 760, 1660 800' stroke='url(%23a)' stroke-width='1.5'/%3E%3C/svg%3E");
+  --lines-card: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 550 620' preserveAspectRatio='xMidYMid slice' fill='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23000000' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23000000' stop-opacity='0.092'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' x2='1' y1='0' y2='0'%3E%3Cstop offset='0' stop-color='%23000000' stop-opacity='0'/%3E%3Cstop offset='.5' stop-color='%23000000' stop-opacity='0.05175'/%3E%3Cstop offset='1' stop-color='%23000000' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M 410 -10 C 480 20, 530 50, 560 120' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M 200 630 C 290 590, 340 520, 560 430' stroke='url(%23a)' stroke-width='1.5'/%3E%3Cpath d='M -10 470 C 120 430, 260 520, 560 380' stroke='url(%23b)' stroke-width='1.5'/%3E%3C/svg%3E");
+}
+/* ── Linhas de fundo por aba (camadas SVG com crossfade; ver .bg-lines no index.html) ──
+   O .main recebe data-page="<aba>" em go() (common/core.js) e só a camada da aba ativa fica visível.
+   Intensidade: ajuste --lines-a (curvas principais) e --lines-b (curvas secundárias). */
+body       { --lines-ink: #ffffff; --lines-a: .045; --lines-b: .026; }
+body.light { --lines-ink: #000000; --lines-a: .060; --lines-b: .034; }
+
+.main { position: relative; }
+.bg-lines { position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: -1; }
+.bg-defs { position: absolute; width: 0; height: 0; overflow: hidden; color: var(--lines-ink); }
+.bg-defs .ln-a { stop-opacity: var(--lines-a); }
+.bg-defs .ln-b { stop-opacity: var(--lines-b); }
+.bg-layer {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transform: scale(1.025);
+  transition: opacity 1100ms var(--ease), transform 1600ms cubic-bezier(.22,1,.36,1);
+  will-change: opacity, transform;
+}
+.bg-layer path, .bg-layer circle { fill: none; stroke-width: 1px; vector-effect: non-scaling-stroke; }
+.main[data-page="chat"]       .bg-layer[data-bg="chat"],
+.main[data-page="historico"]  .bg-layer[data-bg="historico"],
+.main[data-page="agenda"]     .bg-layer[data-bg="agenda"],
+.main[data-page="tarefas"]    .bg-layer[data-bg="tarefas"],
+.main[data-page="flashcards"] .bg-layer[data-bg="flashcards"],
+.main[data-page="progresso"]  .bg-layer[data-bg="progresso"],
+.main[data-page="conquistas"] .bg-layer[data-bg="conquistas"],
+.main[data-page="config"]     .bg-layer[data-bg="config"] { opacity: 1; transform: none; }
+
+/* ── Transição suave entre abas: o painel que entra surge com fade + leve subida ── */
+.panel.on { animation: panelIn .46s cubic-bezier(.22,1,.36,1) backwards; }
+@keyframes panelIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to   { opacity: 1; transform: none; }
+}
+.fc-setup-intro, .fc-summary, .tk-dialog, .prog-card, .ach-hero, .cfg-card, .acc-item, .add-evt {
+  background-image: var(--lines-card); background-repeat: no-repeat; background-position: center; background-size: cover;
+}
+
+/* ── Foco visível (não sobrescreve regras mais específicas já existentes) ── */
+:where(button, [role="button"], a, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* O campo do chat não precisa do contorno retangular: a barra inteira já destaca o foco (.chat-bar-inner:focus-within) */
+.chat-ta:focus-visible { outline: none; }
+
+/* ── Item ativo da sidebar: pílula suave com borda fina e brilho interno (sem barra lateral) ── */
+body       { --sb-on-bg: rgba(255,255,255,.075); --sb-on-ring: rgba(255,255,255,.08); --sb-on-hl: rgba(255,255,255,.06); }
+body.light { --sb-on-bg: rgba(0,0,0,.06);        --sb-on-ring: rgba(0,0,0,.08);        --sb-on-hl: rgba(255,255,255,.75); }
+.nav-i, .nav-new { border-radius: 12px; }
+.nav-i {
+  transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease),
+              transform var(--t-fast) var(--ease), box-shadow var(--t-med) var(--ease);
+}
+.nav-i.on {
+  background: var(--sb-on-bg);
+  color: var(--sb-tx-on);
+  font-weight: 500;
+  box-shadow: inset 0 0 0 1px var(--sb-on-ring), inset 0 1px 0 var(--sb-on-hl), 0 2px 8px rgba(0,0,0,.20);
+}
+body.light .nav-i.on { box-shadow: inset 0 0 0 1px var(--sb-on-ring), inset 0 1px 0 var(--sb-on-hl), 0 1px 4px rgba(0,0,0,.08); }
+.nav-i.on::before { display: none; }
+
+/* ── Estado "selecionado" nas demais abas: a mesma pílula da sidebar, só que mais sutil ──
+   Vale para: dia selecionado da Agenda, seletores de data/hora, filtros das Conquistas, pílulas de opção
+   (Configurações e Flashcards) e itens escolhidos nos menus suspensos.
+   Intensidade: ajuste --pill-bg / --pill-ring / --pill-hl (a sidebar usa --sb-on-*, um pouco mais forte). */
+body       { --pill-bg: rgba(255,255,255,.055); --pill-ring: rgba(255,255,255,.07);  --pill-hl: rgba(255,255,255,.045); --pill-sh: 0 1px 4px rgba(0,0,0,.14); }
+body.light { --pill-bg: rgba(0,0,0,.05);        --pill-ring: rgba(0,0,0,.075);        --pill-hl: rgba(255,255,255,.70);  --pill-sh: 0 1px 3px rgba(0,0,0,.06); }
+
+.cal-d, .ach-filt, .cfg-pill, .fc-dif-pill, .fc-setup-card .fc-dif-pill,
+.agp-d, .dp-d, .agt-opt, .cfg-select-menu button, .tk-select-menu button {
+  transition: background .16s var(--ease), color .16s var(--ease), border-color .16s var(--ease),
+              box-shadow .2s var(--ease), transform .14s var(--ease);
+}
+
+.cal-d.sel,
+.ach-filt.on,
+.cfg-pill.on,                       body.light .cfg-pill.on,
+.fc-dif-pill.active,                body.light .fc-dif-pill.active,
+.fc-setup-card .fc-dif-pill.active, body.light .fc-setup-card .fc-dif-pill.active,
+.agp-d.sel,                         body.light .agp-d.sel,
+.dp-d.sel,                          body.light .dp-d.sel,
+.agt-opt.sel,                       body.light .agt-opt.sel,
+.cfg-select-menu button.sel,        body.light .cfg-select-menu button.sel,
+.tk-select-menu button.sel,         body.light .tk-select-menu button.sel {
+  background: var(--pill-bg);
+  border-color: transparent;
+  color: var(--tx);
+  box-shadow: inset 0 0 0 1px var(--pill-ring), inset 0 1px 0 var(--pill-hl), var(--pill-sh);
+}
+
+/* ── Feedback de clique ── */
+.btn:active:not(:disabled) { transform: translateY(0) scale(.98); }
+
+/* ── Botão "Novo Bate-papo": minimalista, degradê neutro, borda fina e brilho que varre no hover ── */
+body {
+  --nb-top: rgba(255,255,255,.075); --nb-bot: rgba(255,255,255,.022);
+  --nb-hov-top: rgba(255,255,255,.11); --nb-hov-bot: rgba(255,255,255,.04);
+  --nb-ring: rgba(255,255,255,.10); --nb-ring-hov: rgba(255,255,255,.18);
+  --nb-hl: rgba(255,255,255,.14); --nb-shine: rgba(255,255,255,.13);
+  --nb-sh: 0 2px 8px rgba(0,0,0,.18); --nb-sh-hov: 0 4px 16px rgba(0,0,0,.30);
+}
+body.light {
+  --nb-top: rgba(255,255,255,.95); --nb-bot: rgba(0,0,0,.03);
+  --nb-hov-top: #ffffff; --nb-hov-bot: rgba(0,0,0,.055);
+  --nb-ring: rgba(0,0,0,.09); --nb-ring-hov: rgba(0,0,0,.16);
+  --nb-hl: rgba(255,255,255,.95); --nb-shine: rgba(255,255,255,.85);
+  --nb-sh: 0 1px 4px rgba(0,0,0,.07); --nb-sh-hov: 0 4px 14px rgba(0,0,0,.12);
+}
+.nav-new {
+  color: var(--sb-tx-on);
+  font-weight: 500;
+  background: linear-gradient(180deg, var(--nb-top), var(--nb-bot));
+  box-shadow: inset 0 0 0 1px var(--nb-ring), inset 0 1px 0 var(--nb-hl), var(--nb-sh);
+}
+.nav-new .nav-ic { opacity: .8; }
+.nav-new:hover {
+  color: var(--sb-tx-on);
+  background: linear-gradient(180deg, var(--nb-hov-top), var(--nb-hov-bot));
+  box-shadow: inset 0 0 0 1px var(--nb-ring-hov), inset 0 1px 0 var(--nb-hl), var(--nb-sh-hov);
+}
+/* faixa de brilho que atravessa o botão */
+.nav-new::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 38%, var(--nb-shine) 50%, transparent 62%);
+  transform: translateX(-120%);
+  transition: transform .75s var(--ease);
+}
+@media (hover: hover) { .nav-new:hover::after { transform: translateX(120%); } }
+
+/* ── Botão primário (.btn.pr): degradê dourado com brilho fino no topo ── */
+.btn.pr {
+  background: linear-gradient(180deg, #e4cb62, #c8ab3a);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.38), 0 4px 14px rgba(212,184,74,.16);
+}
+.btn.pr:hover { filter: brightness(1.06); box-shadow: inset 0 1px 0 rgba(255,255,255,.45), 0 6px 18px rgba(212,184,74,.26); }
+body.light .btn.pr {
+  background: linear-gradient(180deg, #c9a711, #a98709);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.28), 0 3px 10px rgba(168,135,9,.22);
+}
+.nav-i:active, .nav-new:active { transform: scale(.98); }
+
+/* ── Tooltip único (hover, foco e toque) ── */
+.nu-tip {
+  position: fixed; left: 0; top: 0; z-index: 1000;
+  max-width: 240px; padding: 8px 10px;
+  background: var(--tip-bg); color: var(--tip-tx);
+  border: 1px solid var(--tip-bd); border-radius: 8px;
+  font: 500 12px/1.45 'Inter', sans-serif;
+  box-shadow: var(--shadow-md);
+  pointer-events: none;
+  opacity: 0; transform: translateY(4px);
+  transition: opacity var(--t-fast) var(--ease), transform var(--t-fast) var(--ease);
+}
+.nu-tip.on { opacity: 1; transform: none; }
+.nu-tip .t-h { font-weight: 600; margin-bottom: 4px; }
+.nu-tip .t-row { display: flex; justify-content: space-between; gap: 16px; font-variant-numeric: tabular-nums; }
+.nu-tip .t-mut { opacity: .65; }
+[data-tip] { cursor: default; }
+
+/* ── Estados genéricos: vazio e carregando ── */
+.nu-empty { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; padding: 28px 12px; text-align: center; font-size: var(--fs-xs); line-height: 1.5; color: var(--tx2); }
+.nu-empty strong { font-size: var(--fs-sm); font-weight: 600; color: var(--tx3); }
+.nu-skel { position: relative; overflow: hidden; border-radius: var(--rs); background: var(--bg3); min-height: 120px; }
+body.light .nu-skel { background: var(--bg4); }
+.nu-skel::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg, transparent, rgba(128,128,128,.14), transparent); background-size: 200% 100%; animation: shimmer 1.6s infinite; }
+
+/* Estado de carregamento de botão: spinner no lugar do desabilitado "apagado" */
+.fc-setup-form.is-busy .fc-start-btn:disabled { opacity: 1; cursor: progress; }
+.fc-setup-form.is-busy .fc-start-btn::before {
+  content: ''; width: 14px; height: 14px; flex-shrink: 0;
+  border: 2px solid currentColor; border-right-color: transparent; border-radius: 50%;
+  animation: icon-spin .7s linear infinite;
+}
+
+/* ── Cards: hover discreto (só em dispositivos com hover real) ── */
+.prog-card, .stat-c, .rec-item { transition: border-color var(--t-med) var(--ease), box-shadow var(--t-med) var(--ease), transform var(--t-med) var(--ease); }
+@media (hover: hover) {
+  .prog-card:hover { border-color: var(--card-hover-bd); }
+  .hist-card:hover, .ach-card:hover, .ach-hstat:hover { border-color: var(--card-hover-bd); }
+}
+
+/* ── Movimento reduzido: nada de animação decorativa ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .001ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0s !important;
+    transition-duration: .001ms !important;
+    transition-delay: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

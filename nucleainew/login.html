@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar · NucleaAI</title>
+  <link rel="icon" href="icons/nuclea-symbol.svg" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" />
+  <link rel="stylesheet" href="pages/login/login.css?v=2" />
+</head>
+<body>
+
+<main class="lg">
+
+  <!-- ============ Lado da marca ============ -->
+  <section class="lg-hero">
+    <span class="wm lg-wm" role="img" aria-label="nuclea"></span>
+
+    <div class="lg-hero-body">
+      <h2 class="lg-headline">Sua rotina de estudo, <em>no centro</em> de tudo.</h2>
+      <p class="lg-lead">Chat com IA, agenda, tarefas e flashcards orbitando em volta de um só lugar: o seu núcleo.</p>
+
+      <ul class="lg-feats">
+        <li>
+          <span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/></svg></span>
+          Assistente de IA que conversa e responde por voz
+        </li>
+        <li>
+          <span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span>
+          Flashcards, agenda e tarefas num só fluxo
+        </li>
+        <li>
+          <span class="lg-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          Progresso e conquistas que você vê crescer
+        </li>
+      </ul>
+    </div>
+
+    <p class="lg-foot">Seus dados ficam salvos na nuvem, ligados à sua conta.</p>
+
+    <div class="lg-orbit" aria-hidden="true">
+      <span class="ring r1"><i></i></span>
+      <span class="ring r2"><i></i></span>
+      <span class="ring r3"><i></i></span>
+      <span class="sym lg-core"></span>
+    </div>
+  </section>
+
+  <!-- ============ Lado do formulário ============ -->
+  <section class="lg-side">
+    <div class="lg-box">
+
+      <div class="lg-head">
+        <div>
+          <h1 id="lg-title">Bem-vindo de volta</h1>
+          <p id="lg-sub">Entre com a sua conta para continuar.</p>
+        </div>
+        <span class="sym lg-mini" aria-hidden="true"></span>
+      </div>
+
+      <div class="lg-tabs" role="tablist" aria-label="Entrar ou criar conta">
+        <button type="button" role="tab" id="tab-login" class="on" aria-selected="true">Entrar</button>
+        <button type="button" role="tab" id="tab-register" aria-selected="false">Criar conta</button>
+      </div>
+
+      <form id="lg-form" novalidate>
+
+        <div class="fld" id="lg-name-wrap" hidden>
+          <label for="lg-name">Como devemos te chamar?</label>
+          <div class="inp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <input id="lg-name" type="text" autocomplete="given-name" placeholder="Seu nome" maxlength="40" />
+          </div>
+        </div>
+
+        <div class="fld">
+          <label for="lg-email">E-mail</label>
+          <div class="inp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+            <input id="lg-email" type="email" autocomplete="email" placeholder="voce@exemplo.com" />
+          </div>
+        </div>
+
+        <div class="fld">
+          <label for="lg-pass">Senha</label>
+          <div class="inp">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Mínimo de 6 caracteres" />
+            <button type="button" class="eye" id="lg-eye" aria-label="Mostrar senha" aria-pressed="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lg-row">
+          <button type="button" class="lnk" id="lg-forgot">Esqueceu a senha?</button>
+        </div>
+
+        <button type="submit" class="btn-main" id="lg-submit">Entrar</button>
+      </form>
+
+      <div class="lg-sep"><span>ou</span></div>
+
+      <button type="button" class="btn-alt" id="lg-google">
+        <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.8 2.5 30.2 0 24 0 14.7 0 6.7 5.4 2.8 13.3l7.9 6.1C12.6 13.2 17.9 9.5 24 9.5z"/>
+          <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v8.7h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4.1-3.8 6.2-9.4 6.2-16.3z"/>
+          <path fill="#FBBC05" d="M10.7 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.8 10.7l7.9-6.1z"/>
+          <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7-5.4c-2 1.4-4.6 2.2-8.2 2.2-6.1 0-11.4-3.7-13.3-9l-7.9 6.1C6.7 42.6 14.7 48 24 48z"/>
+        </svg>
+        Continuar com Google
+      </button>
+
+      <button type="button" class="lnk lg-guest" id="lg-guest">Entrar como visitante</button>
+
+      <p class="lg-status" id="lg-status" role="status" aria-live="polite"></p>
+    </div>
+  </section>
+
+</main>
+
+<script src="config.js?v=4"></script>
+<script src="pages/login/login.js?v=2"></script>
+</body>
+</html>
