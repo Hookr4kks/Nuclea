@@ -1,0 +1,124 @@
+/* ============================================================
+   common/theme.css — NucleaAI
+   Camada de padronização de cores. Carrega POR ÚLTIMO.
+
+   Regra de ouro: nenhuma cor de destaque é escrita "no braço" aqui.
+   Tudo deriva das variáveis de common/styles.css:
+     --ac2 / --ac2-rgb   dourado (destaque)
+     --gn  / --gn-rgb    verde   (certo, sucesso)
+     --rd  / --rd-rgb    vermelho (erro, excluir)
+     --yw  / --yw-rgb    amarelo (aviso, dica)
+     --pu  / --pu-rgb    roxo    (tema, rótulos)
+     --on-ac2            cor do texto sobre o dourado
+   Para mudar a intensidade de uma cor em TODO o site, altere só
+   o par (cor + rgb) no :root de styles.css.
+   ============================================================ */
+
+/* ── 1. Botões: sólidos, sem degradê e sem brilho ─────────────
+   Primário = dourado chapado + texto escuro (igual nos dois temas). */
+.btn.pr, body.light .btn.pr,
+.chat-send-btn, body.light .chat-send-btn {
+  background: var(--ac2); background-image: none;
+  color: var(--on-ac2); border-color: transparent; box-shadow: none;
+}
+.btn.pr:hover, body.light .btn.pr:hover,
+.chat-send-btn:hover:not(:disabled), body.light .chat-send-btn:hover:not(:disabled) {
+  filter: brightness(1.08); box-shadow: none;
+}
+
+/* "Novo Bate-papo": superfície neutra chapada, só um aro fino. Sem faixa de brilho. */
+.nav-new {
+  color: var(--sb-tx-on); font-weight: 500;
+  background: var(--sb-on-bg); background-image: none;
+  box-shadow: inset 0 0 0 1px var(--sb-on-ring);
+}
+.nav-new:hover {
+  color: var(--sb-tx-on);
+  background: var(--sb-item-on); background-image: none;
+  box-shadow: inset 0 0 0 1px var(--sb-on-ring);
+}
+.nav-new::after { content: none; }
+
+/* Abas, interruptores e barras: dourado chapado */
+.fcs-tab::after, body.light .fcs-tab::after { background: var(--ac2); }
+.fcs-sw[aria-checked="true"], body.light .fcs-sw[aria-checked="true"] { background: var(--ac2); }
+.fcs-sw::before, body.light .fcs-sw::before { color: var(--on-ac2); }
+.ach-xp-bar-fill, .ach-tl-bar i { background: var(--ac2); }
+
+/* ── 2. Dourado: todos os tons translúcidos saem de --ac2-rgb ── */
+.cal-nb { background: rgba(var(--ac2-rgb), .14); border-color: rgba(var(--ac2-rgb), .34); }
+.cal-nb:hover { background: rgba(var(--ac2-rgb), .24); }
+.cal-d.tdy { border-color: rgba(var(--ac2-rgb), .70); }
+.ag-pick-btn:hover, .tk-select-btn:hover, .cfg-select-btn:hover,
+.tk-dialog .date-pick-btn:hover { border-color: rgba(var(--ac2-rgb), .45); }
+.panel-config .cfg-select-btn:hover { border-color: transparent; }
+.agp-nav:hover { border-color: rgba(var(--ac2-rgb), .40); }
+.agp-footer button:hover, .agt-opt:hover { background: rgba(var(--ac2-rgb), .12); }
+.kb-col-add:hover { background: rgba(var(--ac2-rgb), .16); border-color: rgba(var(--ac2-rgb), .50); }
+.kb-col--drop { border-color: rgba(var(--ac2-rgb), .60); box-shadow: inset 0 0 0 1px rgba(var(--ac2-rgb), .25), 0 8px 28px rgba(0,0,0,.18); }
+.kb-col--drop .kb-empty { border-color: rgba(var(--ac2-rgb), .42); background: rgba(var(--ac2-rgb), .07); }
+
+.fc.rev, body.light .fc.rev,
+.fc-card.revealed, body.light .fc-card.revealed { border-color: rgba(var(--ac2-rgb), .60); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .10); }
+.mc-opt:hover:not(:disabled), body.light .mc-opt:hover:not(:disabled),
+.fc-mc-opt:hover:not(:disabled), body.light .fc-mc-opt:hover:not(:disabled) { border-color: rgba(var(--ac2-rgb), .60); background: rgba(var(--ac2-rgb), .08); }
+
+.field:focus, body.light .field:focus { border-color: rgba(var(--ac2-rgb), .65); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .14); }
+.panel-config .field:focus, body.light .panel-config .field:focus { border-color: rgba(var(--ac2-rgb), .65); box-shadow: none; }
+.chat-bar-inner:focus-within { border-color: rgba(var(--ac2-rgb), .60); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .12), 0 4px 18px rgba(0,0,0,.34); }
+body.light .chat-bar-inner:focus-within { box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .12), 0 2px 14px rgba(0,0,0,.08); }
+.chat-img-btn:hover { border-color: rgba(var(--ac2-rgb), .45); }
+body.light .chat-img-btn:hover { border-color: rgba(0,0,0,.28); }
+.fc-tema-wrap .field:focus + .fc-tema-enter-hint { border-color: rgba(var(--ac2-rgb), .45); background: rgba(var(--ac2-rgb), .10); }
+
+.prog-rec-btn, body.light .prog-rec-btn { background: rgba(var(--ac2-rgb), .14); border-color: rgba(var(--ac2-rgb), .30); }
+.prog-rec-btn:hover { background: rgba(var(--ac2-rgb), .24); }
+.panel-config .theme-card.on, body.light .panel-config .theme-card.on { background: rgba(var(--ac2-rgb), .09); }
+
+.voz-av--falando { border-color: rgba(var(--ac2-rgb), .65); box-shadow: 0 0 0 6px rgba(var(--ac2-rgb), .10), 0 0 46px rgba(var(--ac2-rgb), .26); }
+.voz-btn--falando { background: rgba(var(--ac2-rgb), .12) !important; }
+
+.fcs-stat { background-image: linear-gradient(135deg, rgba(var(--ac2-rgb), .18), rgba(var(--ac2-rgb), .04) 70%), var(--lines-card); }
+body.light .fcs-stat { background-image: linear-gradient(135deg, rgba(var(--ac2-rgb), .16), rgba(var(--ac2-rgb), .03) 70%), var(--lines-card); }
+.fcs-stat-badge { background: rgba(var(--ac2-rgb), .20); }
+.fcs-deck { --fcs-grad: linear-gradient(135deg, color-mix(in srgb, var(--ac2) 82%, #ffffff) 0%, var(--ac2) 50%, color-mix(in srgb, var(--ac2) 72%, #000000) 100%); }
+body.light .fcs-deck { --fcs-grad: linear-gradient(135deg, #504b41 0%, #3b3730 55%, #26231e 100%); --fcs-c2: var(--ac2); }
+
+.ach-level-ring circle:first-child { stroke: rgba(var(--ac2-rgb), .18); }
+.ach-tl-note { border-color: rgba(var(--ac2-rgb), .40); background: rgba(var(--ac2-rgb), .08); }
+.ach-tl-item.is-prog, body.light .ach-tl-item.is-prog { --st-bg: rgba(var(--ac2-rgb), .08); }
+.ach-rare-lenda { background: rgba(var(--ac2-rgb), .18); }
+
+/* ── 3. Estados (verde, vermelho, amarelo, roxo) com o mesmo critério ── */
+.toast.ok, body.light .toast.ok { border-color: rgba(var(--gn-rgb), .38); }
+.toast.err, body.light .toast.err { border-color: rgba(var(--rd-rgb), .38); }
+.bx-tema { border-color: rgba(var(--pu-rgb), .26); }
+.bx-b    { border-color: rgba(var(--gn-rgb), .26); }
+.bx-i    { border-color: rgba(var(--yw-rgb), .26); }
+.bx-a    { border-color: rgba(var(--rd-rgb), .26); }
+.msg-action-btn.copied { border-color: rgba(var(--gn-rgb), .38); }
+
+.btn-no, .fc-btn-no   { border-color: rgba(var(--rd-rgb), .28); }
+.btn-no:hover, .fc-btn-no:hover   { background: rgba(var(--rd-rgb), .22); }
+.btn-yes, .fc-btn-yes { border-color: rgba(var(--gn-rgb), .28); }
+.btn-yes:hover, .fc-btn-yes:hover { background: rgba(var(--gn-rgb), .22); }
+.rec-cta { border-color: rgba(var(--rd-rgb), .28); }
+.rec-cta:hover { background: rgba(var(--rd-rgb), .22); }
+
+.acc-blue   { background: rgba(111,139,204,.20); color: #9fb4e0; }
+.acc-purple { background: rgba(var(--pu-rgb), .18); }
+.acc-green  { background: rgba(var(--gn-rgb), .15); }
+.acc-amber  { background: rgba(var(--yw-rgb), .15); }
+.acc-red    { background: rgba(var(--rd-rgb), .15); }
+.tk-icon    { background: rgba(var(--yw-rgb), .15); }
+.ach-rare-raro { background: rgba(var(--gn-rgb), .18); color: var(--gn); }
+
+.voz-av--ouvindo { border-color: rgba(var(--gn-rgb), .60); box-shadow: 0 0 0 6px rgba(var(--gn-rgb), .10), 0 0 42px rgba(var(--gn-rgb), .22); }
+.voz-btn--ouvindo  { background: rgba(var(--gn-rgb), .12) !important; }
+.voz-btn--pensando { background: rgba(var(--yw-rgb), .10) !important; }
+.voz-engine-badge.el { border-color: rgba(var(--pu-rgb), .34); }
+
+/* Animações que usavam as cores antigas */
+@keyframes mic-pulse { from { box-shadow: 0 0 0 0 rgba(var(--gn-rgb), .35); } to { box-shadow: 0 0 0 12px rgba(var(--gn-rgb), 0); } }
+@keyframes icon-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(var(--ac2-rgb), .40); } 100% { box-shadow: 0 0 0 8px rgba(var(--ac2-rgb), 0); } }
+@keyframes sb-active-glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: inset 2px 0 8px rgba(var(--ac2-rgb), .10); } }
