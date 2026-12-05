@@ -1,0 +1,194 @@
+/* ============================================================
+   pages/login/login.css — NucleaAI
+   Login centralizado no meio de um átomo: núcleo dourado brilhando
+   atrás do formulário, três órbitas e elétrons girando.
+   ============================================================ */
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --tx:      #ffffff;
+  --tx2:     rgba(255,255,255,.66);
+  --tx3:     rgba(255,255,255,.45);
+  --field:   rgba(28,28,38,.84);
+  --field-h: rgba(40,40,52,.9);
+  --line:    rgba(255,255,255,.12);
+  --gold:    #e8cc55;
+  --gold-hi: #f3e08e;
+  --gold-lo: #cdb04a;
+  --btn:     #ffd19b;
+  --red:     #ff9b9b;
+  --ease:    cubic-bezier(.4,0,.2,1);
+}
+
+html, body { height: 100%; }
+body {
+  background: #0b0d14;
+  color: var(--tx);
+  font-family: Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ícones inline sempre com tamanho definido (sem isso um <svg> sem width ocupa a tela toda). */
+svg { max-width: 100%; }
+
+/* Símbolo pintado via máscara (o SVG original tem cor fixa). */
+.sym {
+  display: block;
+  aspect-ratio: 89.3 / 100;
+  background: linear-gradient(140deg, var(--gold-hi), var(--gold) 55%, var(--gold-lo));
+  -webkit-mask: url("../../icons/nuclea-symbol.svg") center / contain no-repeat;
+          mask: url("../../icons/nuclea-symbol.svg") center / contain no-repeat;
+}
+
+/* ================= Arte de fundo: átomo ================= */
+.lg-bg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%;
+  max-width: none;
+  z-index: 0;
+  display: block;
+}
+.lg-orb      { stroke: url(#at-orb); stroke-width: 1.4; stroke-opacity: .28; }
+.lg-orb-glow { stroke: #e8cc55; stroke-width: 8; stroke-opacity: .035; }
+.lg-atom     { transform-origin: 800px 450px; animation: atomSpin 160s linear infinite; }
+.lg-core-glow { transform-origin: 800px 450px; animation: breathe 6s ease-in-out infinite; }
+.lg-dust .tw { animation: twinkle 4.5s ease-in-out infinite; }
+@keyframes atomSpin { to { transform: rotate(360deg); } }
+@keyframes breathe  { 50% { transform: scale(1.06); opacity: .8; } }
+@keyframes twinkle  { 50% { opacity: .08; } }
+
+/* ================= Login centralizado ================= */
+.lg {
+  position: relative; z-index: 1;
+  min-height: 100%;
+  display: grid; place-items: center;
+  padding: 48px 16px; /* login no centro do átomo, sobre o núcleo */
+}
+.lg-box {
+  width: 100%; max-width: 340px;
+  text-align: center;
+  position: relative;
+  animation: rise .6s var(--ease) both;
+}
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+
+.lg-logo {
+  width: 64px; margin: 0 auto 18px;
+  filter: drop-shadow(0 0 22px rgba(232,204,85,.35));
+}
+.lg-title {
+  font-family: Lora, Georgia, serif;
+  font-size: 26px; font-weight: 600; line-height: 1.2; letter-spacing: -.01em;
+}
+.lg-sub { margin: 6px 0 24px; font-size: 13.5px; color: var(--tx2); }
+
+#lg-form { display: grid; gap: 12px; }
+
+/* Campos em pílula translúcida */
+.inp {
+  display: flex; align-items: center; gap: 10px;
+  height: 46px; padding: 0 18px;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--tx3);
+  /* Sem backdrop-filter aqui: ele criava uma "emenda" visual no meio do campo (o input vira camada separada). */
+  background-clip: padding-box;
+  transition: background .16s var(--ease), border-color .16s var(--ease), box-shadow .16s var(--ease), color .16s var(--ease);
+}
+.inp[hidden] { display: none; }
+.inp:hover { background: var(--field-h); }
+.inp:focus-within { border-color: var(--gold); color: var(--gold); box-shadow: 0 0 0 3px rgba(232,204,85,.16); }
+.inp > svg { width: 16px; height: 16px; flex-shrink: 0; }
+.inp input {
+  flex: 1; min-width: 0; height: 100%;
+  background: none; border: 0; outline: 0;
+  color: var(--tx); font: 500 14px Inter, sans-serif;
+  color-scheme: dark;
+  caret-color: var(--gold);
+}
+.inp input::placeholder { color: var(--tx2); }
+
+/* Autofill do Chrome/Edge pinta o campo de branco/azul claro. A transição gigante em background-color
+   mantém o fundo transparente (o da pílula aparece), e o text-fill-color garante o texto branco. */
+.inp input:-webkit-autofill,
+.inp input:-webkit-autofill:hover,
+.inp input:-webkit-autofill:focus,
+.inp input:-webkit-autofill:active {
+  -webkit-text-fill-color: #fff;
+  caret-color: var(--gold);
+  transition: background-color 600000s 0s, color 600000s 0s;
+}
+.inp input:autofill {
+  -webkit-text-fill-color: #fff;
+  background-color: transparent;
+}
+.eye {
+  display: grid; place-items: center;
+  width: 28px; height: 28px; margin-right: -8px;
+  background: none; border: 0; border-radius: 50%;
+  color: var(--tx3); cursor: pointer;
+}
+.eye:hover { color: #fff; }
+.eye svg { width: 16px; height: 16px; }
+
+.btn-main {
+  height: 46px; margin-top: 4px;
+  border: 0; border-radius: 999px; cursor: pointer;
+  font: 700 14px Inter, sans-serif; color: #1a1200;
+  background: var(--btn);
+  box-shadow: 0 8px 24px rgba(255,209,155,.22);
+  transition: transform .14s var(--ease), filter .16s var(--ease), box-shadow .16s var(--ease);
+}
+.btn-main:hover  { filter: brightness(1.06); box-shadow: 0 10px 28px rgba(255,209,155,.32); }
+.btn-main:active { transform: translateY(1px); }
+
+.lg-row { margin-top: 14px; }
+.lnk {
+  background: none; border: 0; cursor: pointer;
+  font: 600 12.5px Inter, sans-serif; color: var(--gold);
+  transition: color .16s var(--ease);
+}
+.lnk:hover { color: var(--gold-hi); text-decoration: underline; text-underline-offset: 3px; }
+#lg-forgot { font-weight: 500; font-size: 12px; color: var(--tx2); }
+#lg-forgot:hover { color: #fff; }
+
+.lg-sep { display: flex; align-items: center; gap: 12px; margin: 18px 0; color: var(--tx3); font-size: 12px; }
+.lg-sep::before, .lg-sep::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+
+.btn-alt {
+  width: 100%; height: 46px; border-radius: 999px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+  background: rgba(28,28,38,.84); border: 1px solid var(--line);
+  color: #f1f1f1; font: 600 13.5px Inter, sans-serif;
+  transition: background .16s var(--ease), border-color .16s var(--ease);
+}
+.btn-alt:hover { background: rgba(40,40,52,.92); border-color: rgba(255,255,255,.22); }
+
+.lg-switch {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 8px;
+  margin-top: 18px; font-size: 12.5px; color: var(--tx2);
+}
+.lg-switch [hidden] { display: none; }
+.lg-dot { color: var(--tx3); }
+.lnk-soft { color: var(--tx2); font-weight: 500; }
+.lnk-soft:hover { color: #fff; }
+
+.lg-status { min-height: 20px; margin-top: 14px; font-size: 12.5px; line-height: 1.45; color: var(--red); }
+.lg-status.ok { color: var(--gold-hi); }
+
+button:disabled, input:disabled { opacity: .55; cursor: not-allowed; }
+button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+
+@media (max-width: 480px) {
+  .lg { place-items: start center; padding-top: 48px; }
+  .lg-logo { width: 54px; }
+  .lg-title { font-size: 23px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lg-box, .lg-atom, .lg-core-glow, .lg-dust .tw { animation: none; }
+  .lg-electron { display: none; }
+}
