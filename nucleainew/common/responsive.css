@@ -1,0 +1,125 @@
+/* ============================================================
+   common/responsive.css — NucleaAI
+   Carregado por ultimo (depois de theme.css). Cuida da "casca" do app:
+   - altura real da tela no celular (100vh conta a area atras da barra do navegador e corta o rodape);
+   - barra superior do celular (menu, marca, nome da pagina e novo bate-papo);
+   - botao de recolher/fechar o menu lateral;
+   - respiro no fim das paginas e areas seguras (notch / barra de gestos).
+   ============================================================ */
+
+:root {
+  --mob-top: 56px;                              /* altura util da barra superior no celular */
+  --safe-t: env(safe-area-inset-top, 0px);      /* notch */
+  --safe-b: env(safe-area-inset-bottom, 0px);   /* barra de gestos */
+}
+
+/* Altura real da tela. A primeira linha e o plano B para navegadores sem "dvh". */
+html { height: 100%; }
+body { height: 100vh; height: 100dvh; }
+
+/* ── Botao de recolher o menu lateral (desktop): seta que aponta para onde o menu vai ── */
+.sb-tog .tog-ic { position: relative; display: block; width: 18px; height: 18px; }
+.sb-tog .tog-ic svg {
+  position: absolute; inset: 0; width: 18px; height: 18px;
+  transition: transform var(--t-med) var(--ease), opacity var(--t-fast) var(--ease);
+}
+.sb-tog .tog-x    { opacity: 0; transform: rotate(-90deg) scale(.6); }
+.sb.col .sb-tog .tog-chev { transform: rotate(180deg); }
+@media (hover: hover) {
+  .sb-tog:hover .tog-chev { transform: translateX(-2px); }
+  .sb.col .sb-tog:hover .tog-chev { transform: rotate(180deg) translateX(-2px); }
+}
+
+/* ── Modo de voz: o conteudo nunca fica cortado em cima quando a tela e baixa ──
+   (centralizar com align-items corta o topo e nao deixa rolar; margin:auto centraliza sem cortar) */
+.voz-ov { align-items: flex-start; }
+.voz-center-wrap { margin: auto; }
+
+/* ============================================================
+   CELULAR (<= 640px)
+   ============================================================ */
+@media (max-width: 640px) {
+
+  /* Menu em gaveta: ocupa a altura visivel e respeita notch e barra de gestos */
+  .sb { top: 0; bottom: 0; height: auto !important; padding-top: var(--safe-t); }
+  .sb .sb-bot { padding-bottom: calc(12px + var(--safe-b)); }
+  .sb .nav-i, .sb .nav-new { padding-top: 12px; padding-bottom: 12px; }
+
+  /* No celular o botao do menu vira um "X" (fecha a gaveta) */
+  .sb-tog { width: 40px; height: 40px; border-radius: 12px; }
+  .sb-tog .tog-ic, .sb-tog .tog-ic svg { width: 20px; height: 20px; }
+  .sb-tog .tog-chev, .sb.col .sb-tog .tog-chev { opacity: 0; transform: none; }
+  .sb-tog .tog-x { opacity: 1; transform: none; }
+
+  /* ── Barra superior ── */
+  .mob-topbar {
+    height: calc(var(--mob-top) + var(--safe-t));
+    padding: var(--safe-t) 12px 0;
+    gap: 10px;
+    background: var(--sb-bg);
+    background: color-mix(in srgb, var(--sb-bg) 90%, transparent);
+    -webkit-backdrop-filter: blur(14px) saturate(1.2);
+    backdrop-filter: blur(14px) saturate(1.2);
+    border-bottom: 1px solid var(--sb-top-bd);
+    box-shadow: 0 1px 12px rgba(0, 0, 0, .16);
+  }
+
+  /* Menu: botao grande (42px) com area de toque confortavel */
+  .mob-menu-btn {
+    width: 42px; height: 42px; border-radius: 13px;
+    background: var(--sb-item-hov);
+    border: 1px solid var(--sb-tog-bd);
+    color: var(--sb-tx-on);
+    transition: background var(--t-fast) var(--ease), transform .12s var(--ease);
+    -webkit-tap-highlight-color: transparent;
+  }
+  .mob-menu-btn svg { width: 22px; height: 22px; display: block; }
+  .mob-menu-btn:active { transform: scale(.93); background: var(--sb-item-on); }
+
+  /* Marca */
+  .mob-title { flex: 0 0 auto; display: flex; align-items: center; }
+  .mob-title .sb-wm { height: 17px; }
+
+  /* Nome da pagina atual (vem de .main[data-page], atualizado por go() em core.js) */
+  .mob-page {
+    flex: 1; min-width: 0; text-align: right;
+    font-size: 13px; font-weight: 500; color: var(--tx2);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .main[data-page="chat"]       .mob-page::before { content: "Chat"; }
+  .main[data-page="historico"]  .mob-page::before { content: "Hist\00F3rico"; }
+  .main[data-page="agenda"]     .mob-page::before { content: "Agenda"; }
+  .main[data-page="tarefas"]    .mob-page::before { content: "Tarefas"; }
+  .main[data-page="flashcards"] .mob-page::before { content: "Flashcards"; }
+  .main[data-page="progresso"]  .mob-page::before { content: "Progresso"; }
+  .main[data-page="conquistas"] .mob-page::before { content: "Conquistas"; }
+  .main[data-page="config"]     .mob-page::before { content: "Configura\00E7\00F5es"; }
+
+  /* Telas bem estreitas: some o nome da pagina para nao apertar */
+  @media (max-width: 340px) { .mob-page { display: none; } .mob-title { flex: 1; } }
+
+  /* ── Area de conteudo ── */
+  .main { padding-top: calc(var(--mob-top) + var(--safe-t)); }
+  .content {
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    scroll-padding-bottom: 24px;
+  }
+
+  /* Respiro no fim de cada pagina: o ultimo item nunca fica colado/atras da borda da tela */
+  .content .panel.on:not(.panel-chat) { padding-bottom: calc(28px + var(--safe-b)); }
+
+  /* Chat: ocupa exatamente a area visivel (barra de digitar sempre visivel, sobe junto com o teclado) */
+  .panel-chat.on {
+    height: calc(100vh - var(--mob-top) - var(--safe-t)) !important;
+    height: calc(100dvh - var(--mob-top) - var(--safe-t)) !important;
+  }
+  .chat-col.has-msgs .chat-bar { padding-bottom: calc(14px + var(--safe-b)); }
+  .chat-col.empty { justify-content: center; justify-content: safe center; overflow-y: auto; }
+
+  /* Modo de voz: o avatar acompanha a altura visivel */
+  .voz-avatar { width: min(260px, 34dvh, 66vw); height: auto; }
+
+  /* Avisos acima da barra de gestos */
+  .toast, .ach-toast { bottom: calc(13px + var(--safe-b)); }
+}
