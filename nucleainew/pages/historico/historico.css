@@ -1,0 +1,98 @@
+/* pages/historico/historico.css - NucleaAI */
+/* HISTÓRICO — cards compactos, lixeira com confirmação inline */
+.panel-historico.on { padding: 18px 22px 24px; gap: 14px; overflow-y: auto; flex-direction: column; }
+
+/* Busca */
+.hist-search-wrap { position: relative; width: 100%; max-width: 820px; margin: 0 auto; }
+.hist-search-ic { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--tx2); pointer-events: none; transition: color var(--t-fast) var(--ease); }
+.hist-search-wrap:focus-within .hist-search-ic { color: var(--tx3); }
+.hist-search { width: 100%; height: 42px; font-size: 13px; padding: 0 52px 0 42px; background: rgba(0,0,0,.30); border: 1px solid var(--bd); border-radius: 14px; color: var(--tx); box-shadow: inset 0 1px 3px rgba(0,0,0,.35); }
+body.light .hist-search { background: rgba(0,0,0,.04); box-shadow: inset 0 1px 2px rgba(0,0,0,.06); }
+.hist-search:focus-visible { outline: none; } /* o foco já é destacado pela borda dourada de .field:focus */
+
+/* Selo do atalho "/" (some enquanto o campo está em foco e em telas de toque) */
+.hist-kbd { position: absolute; right: 10px; top: 50%; transform: translateY(-50%); min-width: 28px; height: 28px; padding: 0 8px; display: inline-flex; align-items: center; justify-content: center; font: 500 13px 'Inter', sans-serif; color: var(--tx3); background: rgba(255,255,255,.08); border: 1px solid var(--bd); border-radius: 8px; pointer-events: none; transition: opacity var(--t-fast) var(--ease); }
+body.light .hist-kbd { background: rgba(0,0,0,.05); }
+.hist-search-wrap:focus-within .hist-kbd { opacity: 0; }
+@media (hover: none) { .hist-kbd { display: none; } .hist-search { padding-right: 14px; } }
+
+/* Lista e grade */
+.hist-list { width: 100%; max-width: 1080px; margin: 0 auto; }
+.hist-grid { --cw: min(820px, 92%); display: flex; flex-direction: column; gap: 12px; padding: 4px 0 10px; }
+.hist-empty { text-align: center; font-size: 12px; color: var(--tx2); padding: 44px 16px; line-height: 1.8; }
+
+/* Card */
+.hist-card { position: relative; background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); padding: 12px 14px 10px; display: flex; flex-direction: column; gap: 8px; min-width: 0; overflow: hidden; transition: border-color var(--t-fast) var(--ease), background var(--t-fast) var(--ease); cursor: default; }
+@media (hover: hover) { .hist-card:hover { border-color: var(--card-hover-bd); } }
+.hist-card.hist-active { border-color: rgba(212,184,74,0.55); }
+body.light .hist-card.hist-active { border-color: rgba(184,150,10,0.55); }
+
+/* Topo: título à esquerda; data + lixeira à direita */
+.hist-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-width: 0; }
+.hist-card-title { font-size: 14px; font-weight: 600; color: var(--tx); flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-family: 'Lora', Georgia, serif; }
+.hist-card-meta { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
+.hist-card-date { font-size: 11px; color: var(--tx2); white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+/* Lixeira: área de clique de 32px, ícone discreto; vermelho só no hover/foco */
+.hist-del-btn { width: 32px; height: 32px; margin: -6px -8px -6px 0; display: inline-flex; align-items: center; justify-content: center; background: none; border: 0; border-radius: var(--rs); color: var(--tx2); cursor: pointer; opacity: .75; transition: color var(--t-fast) var(--ease), background var(--t-fast) var(--ease), opacity var(--t-fast) var(--ease); }
+.hist-del-btn:hover, .hist-del-btn:focus-visible { color: var(--rd); background: var(--rd2); opacity: 1; }
+
+/* Prévias: sempre 2 linhas reservadas, cada uma truncada com reticências (altura uniforme) */
+.hist-card-preview { font-size: 12px; color: var(--tx2); line-height: 1.5; border-left: 2px solid var(--bd2); padding-left: 10px; display: flex; flex-direction: column; gap: 2px; min-height: 38px; min-width: 0; }
+.hist-preview-line { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hist-preview-role { font-weight: 600; color: var(--tx3); }
+
+/* Abrir conversa: ação discreta, integrada ao rodapé do card */
+.hist-card-actions { display: flex; justify-content: flex-end; }
+.hist-open-btn { display: inline-flex; align-items: center; gap: 4px; font-size: 12px; font-weight: 600; padding: 4px 10px; border-radius: var(--rs); background: none; color: var(--ac2); border: 1px solid transparent; cursor: pointer; font-family: 'Inter', sans-serif; transition: background var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease), color var(--t-fast) var(--ease); }
+.hist-open-btn:hover { background: rgba(212,184,74,0.10); border-color: rgba(212,184,74,0.24); }
+body.light .hist-open-btn { color: var(--tx3); }
+body.light .hist-open-btn:hover { background: var(--bg3); border-color: var(--bd2); color: var(--tx); }
+
+/* Confirmação de exclusão (cobre o card; mantém a altura) */
+.hist-confirm { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 8px; background: var(--bg2); animation: fadeIn var(--t-fast) var(--ease); }
+.hist-confirm-msg { font-size: 13px; font-weight: 600; color: var(--tx); text-align: center; }
+.hist-confirm-actions { display: flex; gap: 8px; }
+.hist-confirm-btn { height: 30px; padding: 0 14px; font-size: 12px; font-weight: 600; font-family: 'Inter', sans-serif; border-radius: var(--rs); border: 1px solid var(--bd2); background: none; color: var(--tx3); cursor: pointer; transition: background var(--t-fast) var(--ease), color var(--t-fast) var(--ease), border-color var(--t-fast) var(--ease); }
+.hist-confirm-btn:hover { background: var(--bg4); color: var(--tx); }
+.hist-confirm-btn--danger { color: var(--rd); background: var(--rd2); border-color: transparent; }
+.hist-confirm-btn--danger:hover { background: var(--rd2); color: var(--rd); border-color: var(--rd); }
+
+/* ── Cascata: cartões em degraus (zigue-zague) com degradê, e efeito "dock" no hover ──
+   A posição horizontal de cada card vem de --p (0 = esquerda, 1 = direita), definido em historico.js.
+   No hover, o card sob o mouse desliza para o lado e os vizinhos se afastam (--tx/--ty/--sc, também em historico.js). */
+body       { --hc-top: #2f2f2f; --hc-bot: #232323; --hc-ring: rgba(255,255,255,.07); --hc-hl: rgba(255,255,255,.07); --hc-sh: 0 6px 18px rgba(0,0,0,.28); --hc-sh-hov: 0 14px 34px rgba(0,0,0,.45); }
+body.light { --hc-top: #ffffff; --hc-bot: #f1efe9; --hc-ring: rgba(0,0,0,.08); --hc-hl: rgba(255,255,255,.9); --hc-sh: 0 3px 12px rgba(0,0,0,.08); --hc-sh-hov: 0 12px 28px rgba(0,0,0,.16); }
+
+.hist-card {
+  width: var(--cw);
+  margin-left: calc((100% - var(--cw)) * var(--p, 0));
+  background: linear-gradient(180deg, var(--hc-top), var(--hc-bot));
+  box-shadow: inset 0 1px 0 var(--hc-hl), var(--hc-sh);
+  transform: translate(var(--tx, 0px), var(--ty, 0px)) scale(var(--sc, 1));
+  transition: transform .42s cubic-bezier(.22, 1, .36, 1), box-shadow .3s var(--ease), border-color var(--t-fast) var(--ease);
+  will-change: transform;
+}
+.hist-card.is-dock { z-index: 3; box-shadow: inset 0 1px 0 var(--hc-hl), var(--hc-sh-hov); }
+.hist-card.is-confirming { z-index: 4; }
+.hist-card { cursor: pointer; padding-bottom: 14px; }
+.hist-card:active { filter: brightness(.97); }
+
+@media (max-width: 900px) {
+  .hist-grid { --cw: 88%; }
+}
+@media (max-width: 640px) {
+  .hist-grid { --cw: 94%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hist-card { transform: none !important; transition: none; }
+}
+
+/* Uma coluna em telas menores */
+@media (max-width: 900px) {
+  .hist-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 640px) {
+  .panel-historico.on { padding: 13px 13px 20px; gap: 11px; }
+  .hist-search { font-size: 16px; } /* evita zoom automático no iOS */
+}
