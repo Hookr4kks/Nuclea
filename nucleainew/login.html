@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Entrar · NucleaAI</title>
+  <link rel="icon" href="icons/nuclea-symbol.svg?v=3" type="image/svg+xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;1,500&display=swap" />
+  <link rel="stylesheet" href="pages/login/login.css?v=11" />
+</head>
+<body>
+
+<!-- ============ Arte de fundo: o "núcleo" dourado se pondo atrás das montanhas, com órbitas no céu ============ -->
+<svg class="lg-bg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+  <defs>
+    <linearGradient id="bg-sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0"   stop-color="#0b0d14"/>
+      <stop offset=".45" stop-color="#151827"/>
+      <stop offset=".68" stop-color="#2a2433"/>
+      <stop offset=".80" stop-color="#4a3a33"/>
+      <stop offset=".88" stop-color="#6b5236"/>
+    </linearGradient>
+    <radialGradient id="bg-glow" cx="800" cy="690" r="560" gradientUnits="userSpaceOnUse">
+      <stop offset="0"   stop-color="#e8cc55" stop-opacity=".55"/>
+      <stop offset=".25" stop-color="#d9a441" stop-opacity=".22"/>
+      <stop offset=".6"  stop-color="#a0603a" stop-opacity=".07"/>
+      <stop offset="1"   stop-color="#a0603a" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="bg-core" cx=".5" cy=".42" r=".6">
+      <stop offset="0"  stop-color="#fff6d2"/>
+      <stop offset=".5" stop-color="#f3dc7c"/>
+      <stop offset="1"  stop-color="#d9b93e"/>
+    </radialGradient>
+    <linearGradient id="bg-far" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3a2f36"/><stop offset="1" stop-color="#241f2a"/>
+    </linearGradient>
+    <linearGradient id="bg-mid" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#221d27"/><stop offset="1" stop-color="#16141c"/>
+    </linearGradient>
+    <linearGradient id="bg-mist" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#e8cc55" stop-opacity="0"/>
+      <stop offset=".5" stop-color="#e8cc55" stop-opacity=".06"/>
+      <stop offset="1" stop-color="#e8cc55" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#bg-sky)"/>
+  <g class="lg-stars" fill="#fff"><circle cx="0" cy="516" r="0.75" opacity="0.69"/><circle cx="527" cy="421" r="0.98" opacity="0.66"/><circle cx="1307" cy="136" r="1.10" opacity="0.67" class="tw" style="animation-delay:4.1s"/><circle cx="749" cy="517" r="0.69" opacity="0.56"/><circle cx="1102" cy="361" r="1.24" opacity="0.80"/><circle cx="537" cy="469" r="0.71" opacity="0.43"/><circle cx="472" cy="525" r="1.11" opacity="0.78" class="tw" style="animation-delay:1.6s"/><circle cx="897" cy="285" r="0.74" opacity="0.80" class="tw" style="animation-delay:2.2s"/><circle cx="551" cy="372" r="1.61" opacity="0.35"/><circle cx="454" cy="204" r="0.83" opacity="0.57"/><circle cx="373" cy="508" r="1.20" opacity="0.63"/><circle cx="826" cy="283" r="1.26" opacity="0.49"/><circle cx="402" cy="329" r="0.83" opacity="0.48"/><circle cx="1404" cy="62" r="0.65" opacity="0.49" class="tw" style="animation-delay:0.5s"/><circle cx="1594" cy="123" r="0.70" opacity="0.52"/><circle cx="220" cy="516" r="1.83" opacity="0.78"/><circle cx="1218" cy="154" r="0.77" opacity="0.30" class="tw" style="animation-delay:3.7s"/><circle cx="370" cy="415" r="1.08" opacity="0.39"/><circle cx="376" cy="209" r="1.37" opacity="0.54" class="tw" style="animation-delay:5.5s"/><circle cx="1019" cy="516" r="1.23" opacity="0.36"/><circle cx="904" cy="380" r="0.76" opacity="0.38"/><circle cx="84" cy="431" r="1.10" opacity="0.55" class="tw" style="animation-delay:0.7s"/><circle cx="1470" cy="73" r="1.23" opacity="0.27"/><circle cx="1378" cy="556" r="1.76" opacity="0.50" class="tw" style="animation-delay:4.4s"/><circle cx="1412" cy="223" r="0.88" opacity="0.78"/><circle cx="562" cy="348" r="0.83" opacity="0.69"/><circle cx="318" cy="175" r="1.90" opacity="0.63"/><circle cx="1469" cy="112" r="0.69" opacity="0.55"/><circle cx="1234" cy="530" r="0.73" opacity="0.52" class="tw" style="animation-delay:4.0s"/><circle cx="835" cy="314" r="1.13" opacity="0.47"/><circle cx="42" cy="167" r="0.74" opacity="0.68"/><circle cx="377" cy="369" r="0.65" opacity="0.71"/><circle cx="1465" cy="510" r="1.27" opacity="0.27"/><circle cx="962" cy="405" r="1.32" opacity="0.33" class="tw" style="animation-delay:0.6s"/><circle cx="136" cy="5" r="1.26" opacity="0.37" class="tw" style="animation-delay:1.2s"/><circle cx="1080" cy="136" r="1.30" opacity="0.50"/><circle cx="1239" cy="222" r="0.64" opacity="0.39"/><circle cx="1559" cy="85" r="1.61" opacity="0.32" class="tw" style="animation-delay:3.6s"/><circle cx="273" cy="44" r="1.05" opacity="0.58"/><circle cx="1590" cy="42" r="0.82" opacity="0.25" class="tw" style="animation-delay:2.5s"/><circle cx="146" cy="131" r="1.77" opacity="0.71"/><circle cx="1368" cy="539" r="1.06" opacity="0.59"/><circle cx="651" cy="278" r="1.00" opacity="0.68"/><circle cx="1013" cy="408" r="1.81" opacity="0.84"/><circle cx="779" cy="536" r="1.51" opacity="0.30"/><circle cx="1412" cy="397" r="1.27" opacity="0.72" class="tw" style="animation-delay:1.4s"/><circle cx="1278" cy="58" r="1.78" opacity="0.63"/><circle cx="857" cy="248" r="0.99" opacity="0.77"/><circle cx="1099" cy="243" r="0.73" opacity="0.60" class="tw" style="animation-delay:5.4s"/><circle cx="1315" cy="189" r="1.21" opacity="0.32"/><circle cx="1473" cy="1" r="0.88" opacity="0.26"/><circle cx="1437" cy="97" r="1.26" opacity="0.67" class="tw" style="animation-delay:0.7s"/><circle cx="1003" cy="9" r="1.01" opacity="0.70" class="tw" style="animation-delay:2.0s"/><circle cx="1144" cy="535" r="1.01" opacity="0.72"/><circle cx="1174" cy="335" r="0.63" opacity="0.62" class="tw" style="animation-delay:3.5s"/><circle cx="401" cy="125" r="1.04" opacity="0.74" class="tw" style="animation-delay:5.4s"/><circle cx="84" cy="387" r="1.15" opacity="0.65"/><circle cx="167" cy="515" r="1.18" opacity="0.50"/><circle cx="1265" cy="407" r="1.81" opacity="0.36"/><circle cx="247" cy="70" r="1.87" opacity="0.28" class="tw" style="animation-delay:1.6s"/><circle cx="1505" cy="487" r="1.47" opacity="0.37" class="tw" style="animation-delay:2.8s"/><circle cx="895" cy="79" r="0.94" opacity="0.39" class="tw" style="animation-delay:0.3s"/><circle cx="150" cy="352" r="1.17" opacity="0.69"/><circle cx="1121" cy="217" r="1.28" opacity="0.71"/><circle cx="1138" cy="338" r="0.72" opacity="0.29"/><circle cx="1035" cy="241" r="0.87" opacity="0.55" class="tw" style="animation-delay:0.4s"/><circle cx="127" cy="198" r="0.74" opacity="0.63" class="tw" style="animation-delay:0.3s"/><circle cx="3" cy="468" r="0.63" opacity="0.71"/><circle cx="644" cy="509" r="0.61" opacity="0.85" class="tw" style="animation-delay:3.9s"/><circle cx="684" cy="19" r="1.13" opacity="0.70" class="tw" style="animation-delay:5.1s"/><circle cx="1302" cy="178" r="0.81" opacity="0.40"/><circle cx="1392" cy="380" r="1.21" opacity="0.74"/><circle cx="1217" cy="543" r="0.80" opacity="0.68"/><circle cx="1382" cy="91" r="1.06" opacity="0.74"/><circle cx="1273" cy="464" r="0.76" opacity="0.37" class="tw" style="animation-delay:3.5s"/><circle cx="1299" cy="351" r="1.21" opacity="0.74" class="tw" style="animation-delay:3.4s"/><circle cx="736" cy="216" r="1.13" opacity="0.56"/><circle cx="799" cy="137" r="1.14" opacity="0.43"/><circle cx="982" cy="309" r="1.64" opacity="0.44"/><circle cx="918" cy="356" r="0.71" opacity="0.38" class="tw" style="animation-delay:2.0s"/><circle cx="1014" cy="490" r="0.87" opacity="0.46"/><circle cx="201" cy="87" r="0.93" opacity="0.48" class="tw" style="animation-delay:3.8s"/><circle cx="646" cy="256" r="1.19" opacity="0.41"/><circle cx="194" cy="114" r="0.74" opacity="0.61"/><circle cx="1206" cy="439" r="1.21" opacity="0.66" class="tw" style="animation-delay:3.7s"/><circle cx="1178" cy="499" r="1.28" opacity="0.42"/><circle cx="60" cy="58" r="1.20" opacity="0.79"/><circle cx="875" cy="134" r="1.14" opacity="0.36"/><circle cx="1093" cy="326" r="1.48" opacity="0.27"/><circle cx="824" cy="344" r="1.08" opacity="0.28"/><circle cx="1570" cy="474" r="1.00" opacity="0.38"/><circle cx="908" cy="246" r="1.20" opacity="0.64"/><circle cx="492" cy="417" r="1.64" opacity="0.62" class="tw" style="animation-delay:1.5s"/><circle cx="715" cy="242" r="1.00" opacity="0.72"/><circle cx="136" cy="171" r="0.90" opacity="0.44"/><circle cx="117" cy="207" r="1.04" opacity="0.55"/><circle cx="691" cy="349" r="1.87" opacity="0.53"/><circle cx="1570" cy="363" r="1.04" opacity="0.28"/><circle cx="45" cy="471" r="0.77" opacity="0.65" class="tw" style="animation-delay:1.6s"/><circle cx="226" cy="426" r="1.04" opacity="0.70" class="tw" style="animation-delay:5.0s"/><circle cx="1458" cy="430" r="1.34" opacity="0.36" class="tw" style="animation-delay:5.9s"/><circle cx="763" cy="155" r="1.18" opacity="0.67"/><circle cx="15" cy="64" r="1.12" opacity="0.30"/><circle cx="648" cy="431" r="1.04" opacity="0.34"/><circle cx="1597" cy="346" r="0.71" opacity="0.78" class="tw" style="animation-delay:2.1s"/><circle cx="1115" cy="236" r="1.29" opacity="0.52"/><circle cx="1057" cy="57" r="0.73" opacity="0.75"/><circle cx="1593" cy="303" r="0.93" opacity="0.55" class="tw" style="animation-delay:3.3s"/><circle cx="1310" cy="243" r="0.65" opacity="0.63"/><circle cx="208" cy="466" r="1.24" opacity="0.68"/><circle cx="1071" cy="382" r="0.79" opacity="0.66"/><circle cx="2" cy="68" r="0.64" opacity="0.56" class="tw" style="animation-delay:1.3s"/><circle cx="578" cy="366" r="0.77" opacity="0.68"/><circle cx="1089" cy="483" r="0.79" opacity="0.58"/><circle cx="947" cy="228" r="1.22" opacity="0.76"/><circle cx="574" cy="545" r="1.26" opacity="0.39"/><circle cx="1478" cy="400" r="1.05" opacity="0.79" class="tw" style="animation-delay:2.9s"/><circle cx="707" cy="431" r="1.08" opacity="0.62" class="tw" style="animation-delay:1.8s"/><circle cx="1216" cy="314" r="0.99" opacity="0.81" class="tw" style="animation-delay:5.7s"/><circle cx="1067" cy="307" r="1.24" opacity="0.80" class="tw" style="animation-delay:4.5s"/><circle cx="581" cy="391" r="0.89" opacity="0.30"/><circle cx="591" cy="177" r="0.61" opacity="0.49"/><circle cx="1282" cy="459" r="0.91" opacity="0.59"/><circle cx="217" cy="66" r="0.63" opacity="0.42"/><circle cx="297" cy="543" r="1.64" opacity="0.34"/><circle cx="1121" cy="159" r="0.82" opacity="0.48" class="tw" style="animation-delay:0.0s"/><circle cx="352" cy="349" r="0.62" opacity="0.81" class="tw" style="animation-delay:0.6s"/><circle cx="1159" cy="383" r="1.01" opacity="0.81" class="tw" style="animation-delay:1.5s"/><circle cx="265" cy="205" r="0.74" opacity="0.27" class="tw" style="animation-delay:3.1s"/><circle cx="1553" cy="86" r="1.04" opacity="0.33"/><circle cx="1080" cy="405" r="1.71" opacity="0.34"/><circle cx="714" cy="154" r="0.88" opacity="0.72"/><circle cx="1085" cy="455" r="0.98" opacity="0.25"/><circle cx="1536" cy="373" r="1.18" opacity="0.49"/><circle cx="577" cy="301" r="0.99" opacity="0.25"/><circle cx="785" cy="217" r="0.95" opacity="0.36"/><circle cx="161" cy="13" r="0.99" opacity="0.73"/><circle cx="1070" cy="416" r="0.87" opacity="0.79"/><circle cx="598" cy="17" r="0.67" opacity="0.27"/><circle cx="1082" cy="113" r="0.63" opacity="0.66"/><circle cx="1418" cy="459" r="1.74" opacity="0.58"/><circle cx="108" cy="201" r="0.97" opacity="0.56"/><circle cx="1026" cy="282" r="0.84" opacity="0.76" class="tw" style="animation-delay:0.2s"/><circle cx="1069" cy="549" r="0.61" opacity="0.38" class="tw" style="animation-delay:2.7s"/><circle cx="1078" cy="345" r="1.19" opacity="0.27"/><circle cx="1393" cy="248" r="0.74" opacity="0.63" class="tw" style="animation-delay:1.7s"/><circle cx="1059" cy="45" r="1.25" opacity="0.26"/><circle cx="391" cy="337" r="1.23" opacity="0.62"/><circle cx="982" cy="196" r="0.89" opacity="0.83"/><circle cx="1533" cy="491" r="0.79" opacity="0.55"/><circle cx="201" cy="327" r="0.88" opacity="0.62"/><circle cx="565" cy="64" r="0.77" opacity="0.28"/><circle cx="1171" cy="368" r="0.65" opacity="0.62"/><circle cx="212" cy="252" r="1.14" opacity="0.65"/><circle cx="62" cy="75" r="1.19" opacity="0.62" class="tw" style="animation-delay:3.0s"/><circle cx="715" cy="417" r="0.78" opacity="0.30" class="tw" style="animation-delay:2.6s"/><circle cx="1499" cy="371" r="1.24" opacity="0.76"/><circle cx="529" cy="383" r="1.11" opacity="0.56"/><circle cx="1124" cy="330" r="1.22" opacity="0.69" class="tw" style="animation-delay:2.2s"/><circle cx="225" cy="477" r="0.85" opacity="0.77"/><circle cx="1185" cy="55" r="1.17" opacity="0.25"/><circle cx="642" cy="102" r="0.76" opacity="0.53"/><circle cx="953" cy="353" r="0.89" opacity="0.38"/><circle cx="157" cy="132" r="0.80" opacity="0.82" class="tw" style="animation-delay:1.4s"/><circle cx="1338" cy="230" r="1.46" opacity="0.27"/><circle cx="675" cy="208" r="1.68" opacity="0.68"/><circle cx="542" cy="498" r="0.60" opacity="0.56" class="tw" style="animation-delay:2.9s"/><circle cx="564" cy="403" r="0.61" opacity="0.83"/><circle cx="1236" cy="287" r="0.97" opacity="0.66"/><circle cx="514" cy="382" r="1.72" opacity="0.69"/></g>
+
+  <!-- Órbitas do núcleo cruzando o céu -->
+  <g class="lg-orbits" fill="none" stroke="#e8cc55">
+    <g transform="rotate(-14 800 690)">
+      <ellipse cx="800" cy="690" rx="640" ry="190" stroke-opacity=".16"/>
+      <circle class="lg-electron" r="3.2" fill="#f3e08e" stroke="none">
+        <animateMotion dur="48s" repeatCount="indefinite" path="M160,690 a640,190 0 1,0 1280,0 a640,190 0 1,0 -1280,0"/>
+      </circle>
+    </g>
+    <g transform="rotate(12 800 690)">
+      <ellipse cx="800" cy="690" rx="560" ry="150" stroke-opacity=".12"/>
+      <circle class="lg-electron" r="2.6" fill="#9fb4e8" stroke="none">
+        <animateMotion dur="36s" begin="-12s" repeatCount="indefinite" path="M1360,690 a560,150 0 1,1 -1120,0 a560,150 0 1,1 1120,0"/>
+      </circle>
+    </g>
+    <ellipse cx="800" cy="690" rx="760" ry="250" stroke-opacity=".07" stroke-dasharray="2 9"/>
+  </g>
+
+  <rect width="1600" height="900" fill="url(#bg-glow)"/>
+  <circle cx="800" cy="690" r="78" fill="url(#bg-core)" class="lg-sun"/>
+
+  <path d="M-20,900 L-20,649.2 L2,666.0 L24,647.5 L46,649.2 L68,645.0 L90,665.3 L112,649.5 L134,660.5 L156,652.0 L178,653.3 L200,651.3 L222,629.9 L244,637.5 L266,617.6 L288,615.6 L310,597.2 L332,576.3 L354,561.7 L376,564.8 L398,573.9 L420,589.3 L442,575.7 L464,555.3 L486,550.4 L508,530.2 L530,548.4 L552,564.1 L574,566.1 L596,586.5 L618,608.4 L640,624.6 L662,610.3 L684,621.1 L706,621.7 L728,644.3 L750,632.8 L772,649.2 L794,633.2 L816,655.1 L838,651.0 L860,650.8 L882,629.5 L904,617.2 L926,617.4 L948,628.6 L970,645.3 L992,639.5 L1014,641.8 L1036,655.7 L1058,655.6 L1080,677.6 L1102,678.5 L1124,676.5 L1146,676.5 L1168,669.5 L1190,661.1 L1212,639.5 L1234,639.2 L1256,632.6 L1278,627.3 L1300,641.0 L1322,642.8 L1344,660.6 L1366,643.5 L1388,631.3 L1410,645.2 L1432,634.4 L1454,638.1 L1476,634.5 L1498,642.7 L1520,642.9 L1542,634.6 L1564,617.3 L1586,612.7 L1608,612.7 L1620,900 Z"  fill="url(#bg-far)"/>
+  <rect y="600" width="1600" height="160" fill="url(#bg-mist)"/>
+  <path d="M-20,900 L-20,714.7 L6,692.1 L32,710.7 L58,690.1 L84,713.7 L110,708.2 L136,713.6 L162,715.7 L188,713.6 L214,717.4 L240,688.6 L266,684.8 L292,708.5 L318,705.8 L344,718.6 L370,718.6 L396,692.3 L422,690.4 L448,687.1 L474,714.4 L500,710.6 L526,703.8 L552,687.1 L578,664.1 L604,660.3 L630,675.6 L656,663.1 L682,691.1 L708,673.8 L734,659.8 L760,682.0 L786,688.7 L812,713.8 L838,733.1 L864,742.0 L890,737.3 L916,723.1 L942,722.9 L968,706.2 L994,720.3 L1020,728.5 L1046,721.7 L1072,738.4 L1098,742.0 L1124,742.0 L1150,716.9 L1176,736.7 L1202,742.0 L1228,742.0 L1254,731.5 L1280,726.9 L1306,742.0 L1332,742.0 L1358,742.0 L1384,742.0 L1410,742.0 L1436,724.3 L1462,729.3 L1488,722.1 L1514,742.0 L1540,742.0 L1566,742.0 L1592,725.9 L1618,740.8 L1620,900 Z"  fill="url(#bg-mid)"/>
+  <path d="M-20,900 L-20,791.7 L10,769.3 L40,779.6 L70,797.3 L100,806.0 L130,781.0 L160,761.7 L190,764.7 L220,769.6 L250,744.1 L280,725.1 L310,744.3 L340,745.9 L370,728.1 L400,733.0 L430,740.0 L460,714.9 L490,717.9 L520,705.7 L550,696.5 L580,689.6 L610,693.6 L640,694.2 L670,710.5 L700,694.0 L730,715.3 L760,712.9 L790,712.7 L820,734.7 L850,741.9 L880,759.8 L910,741.3 L940,765.4 L970,744.6 L1000,760.1 L1030,754.2 L1060,738.9 L1090,742.6 L1120,744.6 L1150,755.3 L1180,734.2 L1210,754.5 L1240,748.9 L1270,764.2 L1300,779.4 L1330,789.5 L1360,793.9 L1390,806.5 L1420,787.8 L1450,787.6 L1480,806.1 L1510,806.5 L1540,794.9 L1570,787.4 L1600,803.6 L1620,900 Z" fill="#0e0d12"/>
+</svg>
+
+<main class="lg">
+  <div class="lg-box">
+
+    <span class="sym lg-logo" aria-hidden="true"></span>
+    <h1 class="lg-title lg-title-wm" id="lg-title"><img class="lg-wm" src="icons/nuclea-wordmark.svg" alt="nuclea" /></h1>
+    <p class="lg-sub" id="lg-sub">Seu site de estudos</p>
+
+    <form id="lg-form" novalidate>
+      <div class="inp" id="lg-name-wrap" hidden>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+        <input id="lg-name" type="text" autocomplete="given-name" placeholder="Como devemos te chamar?" aria-label="Seu nome" maxlength="40" />
+      </div>
+
+      <div class="inp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 7l8.5 6 8.5-6"/></svg>
+        <input id="lg-email" type="email" autocomplete="email" placeholder="E-mail" aria-label="E-mail" />
+      </div>
+
+      <div class="inp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+        <input id="lg-pass" type="password" autocomplete="current-password" placeholder="Senha" aria-label="Senha" />
+        <button type="button" class="eye" id="lg-eye" aria-label="Mostrar senha" aria-pressed="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+        </button>
+      </div>
+
+      <button type="submit" class="btn-main" id="lg-submit">Entrar</button>
+    </form>
+
+    <div class="lg-row">
+      <button type="button" class="lnk" id="lg-forgot">Esqueceu a senha?</button>
+    </div>
+
+    <div class="lg-sep"><span>ou</span></div>
+
+    <button type="button" class="btn-alt" id="lg-google">
+      <svg width="16" height="16" viewBox="0 0 48 48" aria-hidden="true">
+        <path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.2l6.8-6.8C35.8 2.5 30.2 0 24 0 14.7 0 6.7 5.4 2.8 13.3l7.9 6.1C12.6 13.2 17.9 9.5 24 9.5z"/>
+        <path fill="#4285F4" d="M46.1 24.6c0-1.6-.1-3.1-.4-4.6H24v8.7h12.4c-.5 2.8-2.1 5.2-4.5 6.8l7 5.4c4.1-3.8 6.2-9.4 6.2-16.3z"/>
+        <path fill="#FBBC05" d="M10.7 28.6A14.5 14.5 0 0 1 9.5 24c0-1.6.3-3.1.7-4.6l-7.9-6.1A24 24 0 0 0 0 24c0 3.9.9 7.5 2.8 10.7l7.9-6.1z"/>
+        <path fill="#34A853" d="M24 48c6.2 0 11.4-2 15.2-5.5l-7-5.4c-2 1.4-4.6 2.2-8.2 2.2-6.1 0-11.4-3.7-13.3-9l-7.9 6.1C6.7 42.6 14.7 48 24 48z"/>
+      </svg>
+      Continuar com Google
+    </button>
+
+    <p class="lg-switch">
+      <span id="sw-register">Não tem conta? <button type="button" class="lnk" id="tab-register">Criar conta</button></span>
+      <span id="sw-login" hidden>Já tem conta? <button type="button" class="lnk" id="tab-login">Entrar</button></span>
+      <span class="lg-dot" aria-hidden="true">·</span>
+      <button type="button" class="lnk lnk-soft" id="lg-guest">Entrar como visitante</button>
+    </p>
+
+    <p class="lg-status" id="lg-status" role="status" aria-live="polite"></p>
+  </div>
+</main>
+
+<script src="config.js?v=4"></script>
+<script src="pages/login/login.js?v=5"></script>
+</body>
+</html>

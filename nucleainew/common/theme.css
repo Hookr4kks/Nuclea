@@ -1,0 +1,273 @@
+/* ============================================================
+   common/theme.css — NucleaAI
+   Camada de padronização de cores. Carrega POR ÚLTIMO.
+
+   Regra de ouro: nenhuma cor de destaque é escrita "no braço" aqui.
+   Tudo deriva das variáveis de common/styles.css:
+     --ac2 / --ac2-rgb   dourado (destaque)
+     --gn  / --gn-rgb    verde   (certo, sucesso)
+     --rd  / --rd-rgb    vermelho (erro, excluir)
+     --yw  / --yw-rgb    amarelo (aviso, dica)
+     --pu  / --pu-rgb    roxo    (tema, rótulos)
+     --on-ac2            cor do texto sobre o dourado
+   Para mudar a intensidade de uma cor em TODO o site, altere só
+   o par (cor + rgb) no :root de styles.css.
+   ============================================================ */
+
+/* ── 1. Botões: sólidos, sem degradê e sem brilho ─────────────
+   Primário = laranja pastel (escuro) / azul (claro) chapado; hover usa o tom forte (--ac2-strong). */
+.btn.pr, body.light .btn.pr,
+.chat-send-btn, body.light .chat-send-btn {
+  background: var(--btn-yw); background-image: none;
+  color: var(--on-btn); border-color: transparent; box-shadow: none;
+}
+.btn.pr:hover, body.light .btn.pr:hover,
+.chat-send-btn:hover:not(:disabled), body.light .chat-send-btn:hover:not(:disabled) {
+  background: var(--ac2-strong); filter: none; box-shadow: none;
+}
+
+/* "Novo Bate-papo": superfície neutra chapada, só um aro fino. Sem faixa de brilho. */
+.nav-new {
+  color: var(--sb-tx-on); font-weight: 500;
+  background: var(--sb-on-bg); background-image: none;
+  box-shadow: inset 0 0 0 1px var(--sb-on-ring);
+}
+.nav-new:hover {
+  color: var(--sb-tx-on);
+  background: var(--sb-item-on); background-image: none;
+  box-shadow: inset 0 0 0 1px var(--sb-on-ring);
+}
+.nav-new::after { content: none; }
+
+/* Abas, interruptores e barras: dourado chapado */
+.fcs-tab::after, body.light .fcs-tab::after { background: var(--ac2); }
+.fcs-sw[aria-checked="true"], body.light .fcs-sw[aria-checked="true"] { background: var(--ac2); }
+.fcs-sw::before, body.light .fcs-sw::before { color: var(--on-ac2); }
+.ach-xp-bar-fill, .ach-tl-bar i { background: var(--ac2); }
+
+/* ── 2. Dourado: todos os tons translúcidos saem de --ac2-rgb ── */
+.cal-nb { background: rgba(var(--ac2-rgb), .14); border-color: rgba(var(--ac2-rgb), .34); }
+.cal-nb:hover { background: rgba(var(--ac2-rgb), .24); }
+.cal-d.tdy { border-color: rgba(var(--ac2-rgb), .70); }
+.ag-pick-btn:hover, .tk-select-btn:hover, .cfg-select-btn:hover,
+.tk-dialog .date-pick-btn:hover { border-color: rgba(var(--ac2-strong-rgb), .75); }
+.panel-config .cfg-select-btn:hover { border-color: transparent; }
+.agp-nav:hover { border-color: rgba(var(--ac2-strong-rgb), .70); }
+.agp-footer button:hover, .agt-opt:hover { background: rgba(var(--ac2-strong-rgb), .18); }
+.kb-col-add:hover { background: rgba(var(--ac2-strong-rgb), .22); border-color: rgba(var(--ac2-strong-rgb), .75); }
+.kb-col--drop { border-color: rgba(var(--ac2-rgb), .60); box-shadow: inset 0 0 0 1px rgba(var(--ac2-rgb), .25), 0 8px 28px rgba(0,0,0,.18); }
+.kb-col--drop .kb-empty { border-color: rgba(var(--ac2-rgb), .42); background: rgba(var(--ac2-rgb), .07); }
+
+.fc.rev, body.light .fc.rev,
+.fc-card.revealed, body.light .fc-card.revealed { border-color: rgba(var(--ac2-rgb), .60); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .10); }
+.mc-opt:hover:not(:disabled), body.light .mc-opt:hover:not(:disabled),
+.fc-mc-opt:hover:not(:disabled), body.light .fc-mc-opt:hover:not(:disabled) { border-color: rgba(var(--ac2-strong-rgb), .80); background: rgba(var(--ac2-strong-rgb), .12); }
+
+.field:focus, body.light .field:focus { border-color: rgba(var(--ac2-strong-rgb), .85); box-shadow: 0 0 0 3px rgba(var(--ac2-strong-rgb), .28); }
+.panel-config .field:focus, body.light .panel-config .field:focus { border-color: rgba(var(--ac2-strong-rgb), .85); box-shadow: none; }
+.chat-bar-inner:focus-within { border-color: rgba(var(--ac2-strong-rgb), .80); box-shadow: 0 0 0 3px rgba(var(--ac2-strong-rgb), .24), 0 4px 18px rgba(0,0,0,.34); }
+body.light .chat-bar-inner:focus-within { box-shadow: 0 0 0 3px rgba(var(--ac2-strong-rgb), .24), 0 2px 14px rgba(0,0,0,.08); }
+.chat-img-btn:hover { border-color: rgba(var(--ac2-strong-rgb), .75); }
+body.light .chat-img-btn:hover { border-color: rgba(var(--ac2-strong-rgb), .75); }
+.fc-tema-wrap .field:focus + .fc-tema-enter-hint { border-color: rgba(var(--ac2-strong-rgb), .70); background: rgba(var(--ac2-strong-rgb), .16); }
+
+.prog-rec-btn, body.light .prog-rec-btn { background: rgba(var(--ac2-rgb), .14); border-color: rgba(var(--ac2-rgb), .30); }
+.prog-rec-btn:hover { background: rgba(var(--ac2-rgb), .24); }
+.panel-config .theme-card.on, body.light .panel-config .theme-card.on { background: rgba(var(--ac2-rgb), .09); }
+
+.voz-av--falando { border-color: rgba(var(--ac2-rgb), .65); box-shadow: 0 0 0 6px rgba(var(--ac2-rgb), .10), 0 0 46px rgba(var(--ac2-rgb), .26); }
+.voz-btn--falando { background: rgba(var(--ac2-rgb), .12) !important; }
+
+.fcs-stat { background-image: linear-gradient(135deg, rgba(var(--ac2-rgb), .18), rgba(var(--ac2-rgb), .04) 70%), var(--lines-card); }
+body.light .fcs-stat { background-image: linear-gradient(135deg, rgba(var(--ac2-rgb), .16), rgba(var(--ac2-rgb), .03) 70%), var(--lines-card); }
+.fcs-stat-badge { background: rgba(var(--ac2-rgb), .20); }
+.fcs-deck { --fcs-grad: linear-gradient(135deg, color-mix(in srgb, var(--ac2) 82%, #ffffff) 0%, var(--ac2) 50%, color-mix(in srgb, var(--ac2) 72%, #000000) 100%); }
+body.light .fcs-deck { --fcs-grad: linear-gradient(135deg, #504b41 0%, #3b3730 55%, #26231e 100%); --fcs-c2: color-mix(in srgb, var(--ac2) 55%, #ffffff); }
+
+.ach-level-ring circle:first-child { stroke: rgba(var(--ac2-rgb), .18); }
+.ach-tl-note { border-color: rgba(var(--ac2-rgb), .40); background: rgba(var(--ac2-rgb), .08); }
+.ach-tl-item.is-prog, body.light .ach-tl-item.is-prog { --st-bg: rgba(var(--ac2-rgb), .08); }
+.ach-rare-lenda { background: rgba(var(--ac2-rgb), .18); }
+
+/* ── 3. Estados (verde, vermelho, amarelo, roxo) com o mesmo critério ── */
+.toast.ok, body.light .toast.ok { border-color: rgba(var(--gn-rgb), .38); }
+.toast.err, body.light .toast.err { border-color: rgba(var(--rd-rgb), .38); }
+.bx-tema { border-color: rgba(var(--pu-rgb), .26); }
+.bx-b    { border-color: rgba(var(--gn-rgb), .26); }
+.bx-i    { border-color: rgba(var(--yw-rgb), .26); }
+.bx-a    { border-color: rgba(var(--rd-rgb), .26); }
+.msg-action-btn.copied { border-color: rgba(var(--gn-rgb), .38); }
+
+.btn-no, .fc-btn-no   { border-color: rgba(var(--rd-rgb), .28); }
+.btn-no:hover, .fc-btn-no:hover   { background: rgba(var(--rd-rgb), .22); }
+.btn-yes, .fc-btn-yes { border-color: rgba(var(--gn-rgb), .28); }
+.btn-yes:hover, .fc-btn-yes:hover { background: rgba(var(--gn-rgb), .22); }
+.rec-cta { border-color: rgba(var(--rd-rgb), .28); }
+.rec-cta:hover { background: rgba(var(--rd-rgb), .22); }
+
+.acc-blue   { background: rgba(111,139,204,.20); color: #9fb4e0; }
+.acc-purple { background: rgba(var(--pu-rgb), .18); }
+.acc-green  { background: rgba(var(--gn-rgb), .15); }
+.acc-amber  { background: rgba(var(--yw-rgb), .15); }
+.acc-red    { background: rgba(var(--rd-rgb), .15); }
+.tk-icon    { background: rgba(var(--yw-rgb), .15); }
+.ach-rare-raro { background: rgba(var(--gn-rgb), .18); color: var(--gn); }
+
+.voz-av--ouvindo { border-color: rgba(var(--gn-rgb), .60); box-shadow: 0 0 0 6px rgba(var(--gn-rgb), .10), 0 0 42px rgba(var(--gn-rgb), .22); }
+.voz-btn--ouvindo  { background: rgba(var(--gn-rgb), .12) !important; }
+.voz-btn--pensando { background: rgba(var(--yw-rgb), .10) !important; }
+.voz-engine-badge.el { border-color: rgba(var(--pu-rgb), .34); }
+
+/* ── 4. Botões amarelos → laranja pastel (#ffd19b, token --btn-yw em styles.css) ──
+   Os sólidos (.btn.pr, .chat-send-btn) já foram tratados na seção 1. Aqui ficam os
+   botões translúcidos: setas do calendário, "Revisar" do Progresso e "Abrir" do Histórico. */
+.cal-nb, .prog-rec-btn, body.light .prog-rec-btn {
+  background: rgba(var(--btn-yw-rgb), .16); border-color: rgba(var(--btn-yw-rgb), .38); color: var(--btn-yw);
+}
+.cal-nb:hover, .prog-rec-btn:hover { background: rgba(var(--ac2-strong-rgb), .30); border-color: rgba(var(--ac2-strong-rgb), .70); }
+/* No tema claro o botão fica azul sólido, com a seta/texto em branco (--on-btn) */
+body.light .cal-nb, body.light .prog-rec-btn {
+  background: var(--btn-yw); border-color: transparent; color: var(--on-btn);
+}
+body.light .cal-nb:hover, body.light .prog-rec-btn:hover { background: var(--ac2-strong); border-color: transparent; filter: none; }
+.hist-open-btn { color: var(--btn-yw); }
+.hist-open-btn:hover { background: rgba(var(--ac2-strong-rgb), .16); border-color: rgba(var(--ac2-strong-rgb), .60); }
+
+/* Animações que usavam as cores antigas */
+@keyframes mic-pulse { from { box-shadow: 0 0 0 0 rgba(var(--gn-rgb), .35); } to { box-shadow: 0 0 0 12px rgba(var(--gn-rgb), 0); } }
+@keyframes icon-pulse-ring { 0% { box-shadow: 0 0 0 0 rgba(var(--ac2-rgb), .40); } 100% { box-shadow: 0 0 0 8px rgba(var(--ac2-rgb), 0); } }
+@keyframes sb-active-glow { 0%, 100% { box-shadow: none; } 50% { box-shadow: inset 2px 0 8px rgba(var(--ac2-rgb), .10); } }
+
+/* ============================================================
+   5. MODO CLARO - paleta "Morning Linen"
+   #FAF8F2 linho (pagina)  #E9E2D0 areia (sidebar, pocos)
+   #D7C7B8 taupe (bordas)  #C7D7D4 sage (selecao)  #B9C7D6 mist (destaques)
+   Os botoes azuis (--ac2 / --btn-yw / --on-btn) NAO sao alterados aqui.
+   As cores base vivem em common/styles.css (body.light); este bloco troca as
+   superficies que as paginas escreviam fixas (#fff, #f0eeea, #e8e6e1, rgba preto).
+   ============================================================ */
+
+/* Tokens que estavam em ui.css / paginas */
+body.light {
+  --sb-on-bg: #F1EDE1;  --sb-on-ring: #D7C7B8;  --sb-on-hl: rgba(255,255,255,.90);
+  --pill-bg: #C7D7D4;   --pill-ring: #B9C7D6;   --pill-hl: rgba(255,255,255,.55);  --pill-sh: 0 1px 3px rgba(0,0,0,.07);
+  --ch-line: #3b3730;   --ch-hl: var(--ac2);    --ch-dot-bg: #FAF8F2;  --ch-grid: rgba(95,75,55,.10);
+  --hc-top: #FAF8F2;    --hc-bot: #F1EDE1;      --hc-ring: rgba(215,199,184,.9);  --hc-hl: rgba(255,255,255,.9);
+  --hc-sh: 0 3px 12px rgba(90,70,50,.08);  --hc-sh-hov: 0 12px 28px rgba(90,70,50,.16);
+  --tl-lock: rgba(120,98,78,.22);  --tl-lock-dot: #b3a493;
+}
+body.light .panel-config {
+  --cfg-panel:  var(--bg2);
+  --cfg-ctl:    #E9E2D0;
+  --cfg-ctl-on: #FAF8F2;
+  --cfg-track:  rgba(120,98,78,.28);
+}
+
+/* Campos e avisos */
+body.light .field { background: var(--bg); color: var(--tx); }
+body.light select.field option { background: var(--bg); color: var(--tx); }
+body.light .toast { background: var(--bg); border-color: var(--bd2); color: var(--tx); }
+body.light .ach-toast { background: var(--bg); color: var(--tx); }
+
+/* Cartoes e paineis (superficie --bg2) */
+body.light .acc-item, body.light .cfg-card, body.light .ach-hero, body.light .ach-card,
+body.light .ach-rewards, body.light .ach-filt, body.light .msg-bub-a, body.light .chat-bar-inner,
+body.light .fc, body.light .fc-card, body.light .fc-quick-controls, body.light .fc-opt-group,
+body.light .fc-setup-card, body.light .fc-summary, body.light .stat-c, body.light .prog-card,
+body.light .cal-d, body.light .ag-list, body.light .kb-col {
+  background-color: var(--bg2); border-color: var(--bd);
+}
+body.light .acc-item.open { border-color: var(--bd2); }
+body.light .chat-bar-inner, body.light .fc-quick-controls { border-color: var(--bd2); }
+body.light .chat-bar-inner:focus-within { border-color: rgba(var(--ac2-strong-rgb), .80); }
+body.light .cal-d { box-shadow: 0 3px 0 var(--bd2); }
+body.light .cal-d:hover { background: var(--bg3); }
+body.light .cal-d.out { background: transparent; }
+
+/* Pocos dentro de cartoes (superficie --bg3) */
+body.light .acc-badge, body.light .ach-hstat, body.light .fc-ans, body.light .fc-card-answer,
+body.light .fc-card-type-badge, body.light .mc-opt, body.light .fc-mc-opt, body.light .fc-sum-stat,
+body.light .chat-img-btn, body.light .prog-rec-item {
+  background: var(--bg3); border-color: var(--bd);
+}
+body.light .chat-img-btn { border-color: var(--bd2); color: var(--tx3); }
+body.light .chat-img-btn:hover { background: var(--bg4); color: var(--tx); border-color: rgba(var(--ac2-strong-rgb), .75); }
+body.light .fc-flip, body.light .fc-flip:hover { border-color: var(--bd2); }
+body.light .fc-flip:hover, body.light .fc-card-reveal:hover { background: var(--bg3); color: var(--tx); }
+body.light .fcs-stepper, body.light .fcs-seg { background: var(--bg); }
+body.light .prog-rec-ring::before { background: var(--bg3); }
+
+/* Trilhas de barra */
+body.light .bar-tr, body.light .prog-bar-track, body.light .fc-deck-bar-wrap { background: var(--bg4); }
+
+/* Menus, popovers e dialogos (superficie --bg, mais clara que o cartao) */
+body.light .um, body.light .cfg-select-menu, body.light .tk-select-menu, body.light .ag-date-pop,
+body.light .ag-time-pop, body.light .date-pick-pop, body.light .tk-dialog,
+body.light .voz-close, body.light .voz-mic-btn, body.light .tk-dialog .date-pick-btn {
+  background-color: var(--bg); border-color: var(--bd2);
+}
+body.light .cfg-select-menu button:hover, body.light .tk-select-menu button:hover { background: var(--bg3); }
+body.light .agp-d:hover:not(.emp) { background: var(--bg3); border-color: var(--bd); }
+body.light .agp-nav { background: var(--bg3); border-color: var(--bd); }
+body.light .agp-footer { border-top-color: var(--bd); }
+body.light .voz-close:hover, body.light .voz-mic-btn:hover { background: var(--bg3); }
+
+/* Divisores */
+body.light .tk-body, body.light .tk-actions, body.light .ag-ev, body.light .acc-body,
+body.light .save-row { border-top-color: var(--bd); }
+body.light .cfg-row { border-bottom-color: var(--bd); }
+body.light .um-sep { background: var(--bd); }
+
+/* Chat: balao do usuario em mist; resposta ja usa o cartao */
+body.light .msg-bub-u { background: #B9C7D6; color: #1a1917; }
+
+/* Agenda: dia selecionado em mist (antes lilas) */
+body.light .cal-g .cal-d.sel { background: #B9C7D6; border-color: #B9C7D6; box-shadow: 0 3px 0 #9db0c6; color: #1a1917; }
+body.light .cal-g .cal-d.sel:hover { background: #c6d2df; }
+body.light .cal-g .cal-d.sel .cal-n, body.light .cal-g .cal-d.sel .cal-chip { color: #1a1917; }
+body.light .cal-g .cal-d.sel .cal-more { color: rgba(26,25,23,.70); }
+
+/* Historico: sem dourado */
+body.light .hist-search { background: var(--bg); border-color: var(--bd2); box-shadow: inset 0 1px 2px rgba(90,70,50,.08); }
+body.light .hist-kbd { background: var(--bg3); }
+body.light .hist-card.hist-active { border-color: rgba(var(--ac2-rgb), .55); }
+
+/* Conquistas */
+body.light .ach-filt:hover { background: var(--bg3); color: var(--tx); }
+body.light .ach-filt.on { background: color-mix(in srgb, var(--fc) 14%, var(--bg)); color: var(--tx); }
+body.light .ach-tl-card { background: linear-gradient(180deg, var(--st-bg), transparent), var(--bg2); border-color: var(--bd); border-left-color: var(--st); }
+body.light .ach-tl-card:hover { border-color: var(--bd2); border-left-color: var(--st); }
+body.light .ach-tl-ok { border-color: var(--bg); }
+body.light .ach-tl-status.is-prog::after { background: var(--bg2); }
+body.light .ach-rw { background: var(--bg3); border-color: var(--bd); }
+body.light .ach-rw.is-got { background: linear-gradient(180deg, color-mix(in srgb, var(--c) 12%, transparent), transparent), var(--bg2); }
+body.light .ach-rare-comum { background: var(--bg4); color: var(--tx2); }
+
+/* Configuracoes */
+body.light .panel-config .acc-item { border-color: var(--bd); }
+body.light .panel-config .theme-card { border-color: var(--bd2); }
+body.light .panel-config .cfg-chk-item input:not(:checked) { background: #D7C7B8; }
+body.light .panel-config .tc-prev--light { background: #FAF8F2; }
+body.light .panel-config .tc-prev--light i { background: #E9E2D0; border: 1px solid #D7C7B8; }
+
+/* Estados que as regras acima (ou as originais) escondiam no claro */
+body.light .cal-d.tdy { border-color: rgba(var(--ac2-rgb), .70); }
+body.light .kb-col--drop { border-color: rgba(var(--ac2-rgb), .60); }
+body.light .voz-mic-btn:hover { border-color: var(--ac2); }
+body.light .tk-dialog .date-pick-btn:hover { border-color: rgba(var(--ac2-strong-rgb), .75); }
+body.light .mc-opt.ok, body.light .fc-mc-opt.ok { border-color: var(--gn); background: var(--gn2); color: var(--gn); }
+body.light .mc-opt.wrong, body.light .fc-mc-opt.wrong { border-color: var(--rd); background: var(--rd2); color: var(--rd); }
+
+/* Progresso: "acerto" em azul (o mesmo dos botoes) no lugar do verde, so no claro */
+body.light .prog-donut-seg--ac { stroke: var(--ac2); }
+body.light .prog-leg-row[data-i="0"] .prog-leg-dot { background: var(--ac2) !important; }
+body.light .prog-ring:first-child .prog-ring-arc { stroke: var(--ac2); }
+body.light .prog-stat[style*="#22c55e"] dd { color: var(--ac2); }
+body.light .prog-tl i[style*="#22c55e"] { background: var(--ac2); }
+body.light .prog-tr-line[stroke="#22c55e"] { stroke: var(--ac2); }
+body.light .prog-tr-area[fill="#22c55e"] { fill: var(--ac2); }
+body.light .prog-tr-dot[stroke="#22c55e"], body.light .prog-tr-hva { stroke: var(--ac2); }
+body.light .prog-bar-fill.is-hi { background: var(--ac2); }
+body.light .prog-bar-pct.is-hi, body.light .prog-sub-ac { color: var(--ac2); }
+
+

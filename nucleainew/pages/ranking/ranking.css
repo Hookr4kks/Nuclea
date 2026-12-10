@@ -1,0 +1,145 @@
+/* pages/ranking/ranking.css — NucleaAI
+   Ranking top 10 por XP, com emblemas por nível ao lado do nome e moldura colorida na foto. */
+/* Ranking dentro da aba Conquistas: abas no topo alternam entre a lista de conquistas e o ranking. */
+.ach-tabs { display: inline-flex; align-self: flex-start; gap: 4px; padding: 4px; background: var(--bg2); border: 1px solid var(--bd); border-radius: 999px; }
+body.light .ach-tabs { background: #fff; border-color: rgba(0,0,0,.09); }
+.ach-tab { font-size: 13px; font-weight: 600; padding: 7px 20px; border: 0; border-radius: 999px; background: transparent; color: var(--tx2); cursor: pointer; transition: background .16s, color .16s; }
+.ach-tab:hover { color: var(--tx); }
+.ach-tab.on { background: #3d5a9e; color: #fff; }
+.rk-block { display: none; flex-direction: column; gap: 18px; }
+.ach-wrap.show-rk .rk-block { display: flex; }
+.ach-wrap.show-rk > :not(.ach-tabs):not(.rk-block) { display: none; }
+
+.rk-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; }
+.rk-title { font-size: 22px; font-weight: 700; color: var(--tx); }
+.rk-sub { font-size: 12.5px; color: var(--tx2); margin-top: 3px; }
+.rk-refresh { width: 34px; height: 34px; flex-shrink: 0; display: grid; place-items: center; border-radius: 10px; border: 1px solid var(--bd2); background: transparent; color: var(--tx2); cursor: pointer; transition: background .16s, color .16s, transform .3s; }
+.rk-refresh:hover { background: var(--bd); color: var(--tx); transform: rotate(90deg); }
+.rk-refresh svg { width: 16px; height: 16px; }
+
+/* ---------- Avatar com moldura e emblema ---------- */
+.rk-av { position: relative; display: inline-block; width: var(--sz, 44px); height: var(--sz, 44px); flex-shrink: 0; }
+.rk-av-img { position: absolute; inset: 0; border-radius: 50%; overflow: hidden; display: grid; place-items: center;
+  background: color-mix(in srgb, var(--c) 18%, var(--bg2));
+  border: max(2px, calc(var(--sz, 44px) * .055)) solid var(--c);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 18%, transparent), 0 6px 18px color-mix(in srgb, var(--c) 22%, transparent);
+  color: var(--c); font-weight: 700; font-size: calc(var(--sz, 44px) * .42); }
+.rk-av-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.rk-av-badge { position: absolute; right: calc(var(--sz, 44px) * -.06); bottom: calc(var(--sz, 44px) * -.06);
+  width: calc(var(--sz, 44px) * .38); height: calc(var(--sz, 44px) * .38); min-width: 16px; min-height: 16px;
+  border-radius: 50%; display: grid; place-items: center;
+  background: var(--c); color: #1a1200; border: 2px solid var(--bg2); }
+.rk-av-badge svg { width: 62%; height: 62%; stroke-width: 2.4; }
+
+/* ---------- Seu resultado ---------- */
+.rk-me { display: none; }
+.rk-me.on { display: flex; align-items: center; gap: 14px; padding: 14px 16px; background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); }
+body.light .rk-me.on { background: #fff; border-color: rgba(0,0,0,.09); }
+.rk-me-info { flex: 1; min-width: 0; }
+.rk-me-name { font-size: 14px; font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-me-msg { font-size: 12px; color: var(--tx2); margin-top: 2px; }
+.rk-me-xp { font-size: 12px; font-weight: 700; color: var(--ac2); background: rgba(var(--ac2-rgb), .12); padding: 3px 10px; border-radius: 999px; white-space: nowrap; }
+
+/* ---------- Pódio ---------- */
+.rk-podium { display: none; align-items: flex-end; justify-content: center; gap: 12px; padding-top: 10px; }
+.rk-podium.on { display: flex; }
+.rk-pod { position: relative; flex: 1; max-width: 220px; display: flex; flex-direction: column; align-items: center; gap: 0; text-align: center; min-width: 0; outline: none;
+  /* backwards (e não both): depois da entrada o transform volta a ser controlado pelo hover */
+  animation: rkRise .5s cubic-bezier(.4,0,.2,1) backwards;
+  transition: opacity .25s, filter .25s; }
+.rk-pod.p1 { animation-delay: .05s; --gl: 34%; --gs: 45%; } .rk-pod.p2 { animation-delay: .15s; --gl: 26%; --gs: 34%; } .rk-pod.p3 { animation-delay: .25s; --gl: 34%; --gs: 45%; }
+@keyframes rkRise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+/* A pessoa (coroa, foto, nome, XP) fica separada do degrau para poder "vir para a frente" no hover. */
+.rk-pod-who { position: relative; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; max-width: 100%; min-width: 0; padding-bottom: 8px;
+  transform-origin: 50% 100%; transition: transform .32s cubic-bezier(.2,.8,.2,1); }
+/* brilho atrás da pessoa, na cor da posição */
+.rk-pod-who::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 52%; width: 240px; aspect-ratio: 1; transform: translate(-50%, -50%) scale(.6); border-radius: 50%;
+  background: radial-gradient(closest-side, color-mix(in srgb, var(--pc) var(--gl, 34%), transparent), transparent);
+  opacity: 0; transition: opacity .3s, transform .35s cubic-bezier(.2,.8,.2,1); pointer-events: none; }
+.rk-pod-xp { transition: color .2s, background .2s, border-color .2s, transform .3s cubic-bezier(.2,.8,.2,1); }
+.rk-pod-base { transition: filter .25s, border-color .25s; }
+
+@media (hover: hover) {
+  .rk-pod { cursor: pointer; }
+  /* quem está sob o mouse vem para a frente e ganha destaque */
+  .rk-pod:hover .rk-pod-who, .rk-pod:focus-visible .rk-pod-who { transform: translateY(-14px) scale(1.1); }
+  .rk-pod:hover .rk-pod-who::before, .rk-pod:focus-visible .rk-pod-who::before { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+  .rk-pod:hover .rk-av-img, .rk-pod:focus-visible .rk-av-img {
+    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c) 30%, transparent), 0 14px 34px color-mix(in srgb, var(--pc) var(--gs, 45%), transparent); }
+  .rk-pod:hover .rk-pod-name, .rk-pod:focus-visible .rk-pod-name { color: var(--pc); }
+  /* XP vira uma pilula em destaque */
+  .rk-pod:hover .rk-pod-xp, .rk-pod:focus-visible .rk-pod-xp {
+    color: #1a1200; background: var(--pc); border-color: var(--pc); transform: scale(1.12);
+    box-shadow: 0 6px 18px color-mix(in srgb, var(--pc) 45%, transparent); }
+  .rk-pod:hover .rk-pod-base, .rk-pod:focus-visible .rk-pod-base { filter: brightness(1.25); border-color: color-mix(in srgb, var(--pc) 70%, transparent); }
+  /* os outros recuam um pouco (mesma ideia do efeito dock das conquistas) */
+  .rk-podium:has(.rk-pod:hover) .rk-pod:not(:hover) { opacity: .55; filter: saturate(.6); }
+  .rk-podium:has(.rk-pod:hover) .rk-pod:not(:hover) .rk-pod-who { transform: scale(.94); }
+}
+.rk-crown { width: 26px; height: 26px; color: #f5c542; filter: drop-shadow(0 0 8px rgba(245,197,66,.5)); }
+.rk-crown svg { width: 100%; height: 100%; }
+.rk-pod-nm { display: flex; align-items: center; justify-content: center; gap: 5px; max-width: 100%; min-width: 0; }
+.rk-pod-nm .rk-chip { margin-left: 0; padding: 2px 4px; flex-shrink: 0; }
+.rk-pod-name { font-size: 13px; font-weight: 600; color: var(--tx); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; transition: color .2s; }
+.rk-pod-lvl { font-size: 10.5px; color: var(--c); font-weight: 600; }
+.rk-pod-xp { font-size: 12px; font-weight: 600; color: var(--tx2); padding: 2px 11px; border-radius: 999px; border: 1px solid transparent; }
+.rk-pod-base { width: 100%; display: grid; place-items: start center; padding-top: 8px; border-radius: 12px 12px 0 0; font-size: 22px; font-weight: 800; color: var(--pc);
+  background: linear-gradient(180deg, color-mix(in srgb, var(--pc) 26%, transparent), color-mix(in srgb, var(--pc) 4%, transparent));
+  border: 1px solid color-mix(in srgb, var(--pc) 40%, transparent); border-bottom: 0; }
+.rk-pod.p1 .rk-pod-base { height: 92px; } .rk-pod.p2 .rk-pod-base { height: 68px; } .rk-pod.p3 .rk-pod-base { height: 52px; }
+
+/* ---------- Lista 4º ao 10º ---------- */
+.rk-list { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+.rk-row { display: flex; align-items: center; gap: 13px; padding: 10px 14px; background: var(--bg2); border: 1px solid var(--bd); border-radius: var(--r); transition: border-color .16s, transform .16s, background .16s; animation: rkRise .4s cubic-bezier(.4,0,.2,1) backwards; }
+body.light .rk-row { background: #fff; border-color: rgba(0,0,0,.09); }
+.rk-row:hover { border-color: color-mix(in srgb, var(--c) 55%, transparent); transform: translateX(6px); }
+.rk-row:hover .rk-xp { background: var(--ac2); color: #1a1200; }
+.rk-row.is-me { border-color: rgba(var(--ac2-rgb), .55); box-shadow: 0 0 0 3px rgba(var(--ac2-rgb), .1); }
+.rk-pos { width: 24px; text-align: center; font-size: 14px; font-weight: 700; color: var(--tx2); flex-shrink: 0; }
+.rk-row-info { flex: 1; min-width: 0; }
+.rk-row-name { font-size: 14px; font-weight: 600; color: var(--tx); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rk-row-lvl { font-size: 11px; color: var(--c); font-weight: 600; margin-top: 1px; }
+.rk-xp { font-size: 12px; font-weight: 700; color: var(--ac2); background: rgba(var(--ac2-rgb), .12); padding: 3px 10px; border-radius: 999px; white-space: nowrap; transition: background .16s, color .16s; }
+
+/* Pílula de emblema ao lado do nome */
+.rk-chip { display: inline-flex; align-items: center; gap: 4px; margin-left: 7px; padding: 1px 8px 1px 5px; border-radius: 999px; vertical-align: middle;
+  font-size: 10.5px; font-weight: 700; color: var(--c); background: color-mix(in srgb, var(--c) 14%, transparent); border: 1px solid color-mix(in srgb, var(--c) 38%, transparent); }
+.rk-chip svg { width: 12px; height: 12px; }
+
+.rk-status { min-height: 18px; font-size: 12.5px; color: var(--tx2); text-align: center; }
+.rk-status.err { color: #f87171; }
+
+/* ---------- Avatares desbloqueáveis por conquista (Configurações > Perfil) ---------- */
+.pf-presets-wrap { display: flex; flex-direction: column; gap: 4px; padding: 4px 0 8px; }
+.pf-presets-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.pf-presets-title { font-size: 13.5px; font-weight: 600; color: var(--tx); }
+.pf-presets-count { font-size: 11.5px; font-weight: 700; color: var(--ac2); background: rgba(var(--ac2-rgb), .12); padding: 2px 9px; border-radius: 999px; }
+.pf-presets-sub { font-size: 12px; color: var(--tx2); margin-bottom: 8px; }
+.pf-presets { display: grid; grid-template-columns: repeat(auto-fill, minmax(58px, 1fr)); gap: 10px; }
+.pf-pre { position: relative; aspect-ratio: 1; padding: 0; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--c, #888) 45%, transparent); background: var(--bg2); cursor: pointer; overflow: visible;
+  display: grid; place-items: center; color: var(--c, var(--tx2)); font-weight: 700; font-size: 18px;
+  transition: transform .2s cubic-bezier(.2,.8,.2,1), border-color .2s, box-shadow .2s; }
+.pf-pre img, .pf-pre .pf-pre-ph { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: grid; place-items: center; background-size: cover; background-position: center; }
+.pf-pre:hover { transform: translateY(-4px) scale(1.08); border-color: var(--c, var(--ac2)); box-shadow: 0 8px 20px color-mix(in srgb, var(--c, #888) 35%, transparent); }
+.pf-pre.on { border-color: var(--c, var(--ac2)); box-shadow: 0 0 0 3px color-mix(in srgb, var(--c, var(--ac2)) 28%, transparent); }
+.pf-pre.on::after { content: ""; position: absolute; right: -2px; bottom: -2px; width: 16px; height: 16px; border-radius: 50%; background: var(--c, var(--ac2)) url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%231a1200' stroke-width='3.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='5,12.5 10,17.5 19,7'/%3E%3C/svg%3E") center/70% no-repeat; border: 2px solid var(--bg2); }
+.pf-pre.is-locked { cursor: not-allowed; border-style: dashed; }
+.pf-pre.is-locked:hover { transform: none; box-shadow: none; border-color: color-mix(in srgb, var(--c, #888) 45%, transparent); }
+.pf-pre .pf-pre-ic { width: 46%; height: 46%; opacity: .45; display: block; }
+.pf-pre .pf-pre-ic svg { width: 100%; height: 100%; display: block; }
+.pf-pre .pf-pre-lock { position: absolute; right: -3px; bottom: -3px; width: 20px; height: 20px; padding: 4px; border-radius: 50%; background: var(--bg2); border: 1px solid var(--bd2); color: var(--tx2); box-sizing: border-box; }
+.pf-pre .pf-pre-lock svg { width: 100%; height: 100%; display: block; }
+@media (prefers-reduced-motion: reduce) {
+  .pf-pre, .pf-pre:hover { transition: none; transform: none; }
+}
+
+@media (max-width: 520px) {
+  .rk-podium { gap: 6px; }
+  .rk-pod-xp { font-size: 11px; }
+  .rk-chip .rk-chip-t { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rk-pod, .rk-row { animation: none; }
+  .rk-pod-who, .rk-pod-who::before, .rk-pod-xp { transition: none; }
+  .rk-refresh:hover { transform: none; }
+}
